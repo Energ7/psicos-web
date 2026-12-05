@@ -1,0 +1,58 @@
+// Consejos por área y tipo de ejercicio. Se pueden editar libremente.
+const CONSEJOS = {
+  general: {
+    titulo: 'Estrategia para el examen',
+    puntos: [
+      'Lee bien las instrucciones de cada prueba: el tiempo, si los fallos restan y cuánto.',
+      'Si los fallos restan, no respondas al azar. Responde solo si puedes descartar al menos una o dos opciones.',
+      'No te atasques: si una pregunta te lleva más del doble del tiempo medio, déjala y vuelve al final si sobra tiempo.',
+      'Haz primero las que veas claras. Una pregunta difícil vale lo mismo que una fácil.',
+      'Entrena con tiempo, pero también algún día sin tiempo para entender bien los tipos que más fallas.',
+      'Repasa siempre las preguntas falladas: ahí está la mejora más rápida.',
+      'La semana del examen, haz simulacros completos a la misma hora que el examen real.',
+      'Duerme bien la noche anterior: la atención y el razonamiento dependen mucho del descanso.',
+    ],
+  },
+  atencion: {
+    intro: 'Mide la rapidez y la precisión. La clave es un método fijo que repitas siempre igual, sin saltarte nada.',
+    tipos: {
+      comparar: ['Compara por bloques de 2 o 3 caracteres, no la serie entera de golpe.', 'Fíjate en los pares que se confunden: O/0, I/1, B/8, S/5, E/F, M/N, P/R, C/G, 6/9.', 'Marca mentalmente cada par que ya has revisado para no repetir.', 'Si dudas, vuelve a leer solo el bloque dudoso, no la serie completa.'],
+      contar: ['Recorre la cuadrícula fila a fila, siempre en el mismo sentido.', 'Cuenta por filas y suma al final; si te pierdes, solo repites una fila.', 'Usa el dedo como guía en la pantalla para no saltarte símbolos.', 'Ojo con los símbolos girados o en espejo (p/q, b/d): son la trampa habitual.'],
+      localizar: ['No leas carácter a carácter: mira la cuadrícula entera y busca la "mancha" distinta.', 'Si no lo ves en 3 segundos, barre por filas de arriba abajo.', 'Cuenta filas y columnas desde 1, empezando arriba a la izquierda.'],
+      diferencias: ['Compara posición por posición, recorriendo los dos cuadros en paralelo.', 'Ve fila a fila y anota cuántas diferencias llevas.', 'Puede haber 0 diferencias: no te obligues a encontrar alguna.'],
+      clave: ['Antes de mirar las opciones, traduce tú la palabra con la clave.', 'Luego busca la opción que coincide: suele haber opciones con dos cifras cambiadas de orden.', 'Comprueba la primera y la última cifra: descartan muchas opciones rápido.'],
+    },
+  },
+  verbal: {
+    intro: 'Depende del vocabulario y de leer con cuidado. Se mejora mucho leyendo y repasando las palabras que fallas.',
+    tipos: {
+      sinonimos: ['Piensa una frase con la palabra y prueba a sustituirla por cada opción.', 'Cuidado con las palabras que se parecen en la forma pero no en el significado (prolijo/prolífico).', 'Descarta primero los antónimos: suelen estar entre las opciones como trampa.'],
+      antonimos: ['Busca lo contrario, no algo distinto: la opción debe ser el extremo opuesto.', 'Descarta primero los sinónimos, que suelen aparecer como trampa.', 'Si no conoces la palabra, fíjate en prefijos: in-, des-, a- suelen indicar negación.'],
+      analogias: ['Formula la relación en una frase: «el médico trabaja en el hospital».', 'Aplica exactamente la misma frase a la segunda pareja.', 'Si varias opciones encajan, afina la relación (lugar, herramienta, parte-todo, opuesto, función).'],
+      intrusas: ['Busca qué tienen en común la mayoría de las palabras (categoría, significado, tipo).', 'Si encuentras dos criterios posibles, elige el más preciso.', 'A veces la intrusa es un antónimo de las demás.'],
+      series: ['Identifica el tipo de orden: días, meses, tamaños, etapas, números escritos…', 'Comprueba si va de uno en uno, saltando, o hacia atrás.', 'Escribe mentalmente la serie completa hasta la palabra pedida.'],
+      textos: ['Lee primero la pregunta y luego el texto: sabrás qué buscar.', 'Responde solo con lo que dice el texto, no con lo que tú sabes del tema.', 'Desconfía de opciones con «siempre», «nunca», «todos»: suelen exagerar el texto.', 'En preguntas de «NO aparece», comprueba una a una las otras opciones en el texto.'],
+      frases: ['Busca primero el sujeto (suele empezar con mayúscula: «El…», «Los…»).', 'Después busca el verbo y lo que le sigue de forma natural.', 'Los fragmentos que terminan en preposición o «y» necesitan algo detrás.', 'Lee la frase completa al final para comprobar que suena natural.'],
+    },
+  },
+  logico: {
+    intro: 'Se basa en encontrar reglas y hacer cálculos rápidos. Practicar el cálculo mental marca la diferencia.',
+    tipos: {
+      serienum: ['Calcula las diferencias entre términos seguidos; si no hay patrón, calcula las diferencias de las diferencias.', 'Si los números crecen muy rápido, prueba multiplicaciones (×2, ×3) o cuadrados.', 'Si suben y bajan, puede haber dos series intercaladas: mira posiciones pares e impares por separado.', 'Conoce de memoria los cuadrados hasta 20 y los cubos hasta 10.'],
+      serielet: ['Ten a mano el abecedario con Ñ y la posición de cada letra (A=1, M=13, Ñ=15, Z=27).', 'Cuenta los saltos entre letras y busca el patrón como en las series de números.', 'Recuerda que al llegar a la Z se vuelve a la A.'],
+      porcentajes: ['El 10% es dividir entre 10; el 5% es la mitad del 10%; el 25% es dividir entre 4.', 'Subida y bajada sucesivas no se compensan: multiplica los factores (1,10 × 0,90 = 0,99).', 'Para hallar el precio original tras una subida, divide (no restes el porcentaje).', 'En regla de tres inversa (más trabajadores, menos días), multiplica en línea.', 'Estima antes de calcular para descartar opciones imposibles.'],
+      silogismos: ['Razona la forma, no si es verdad en la vida real.', 'Dibuja círculos (diagramas de Venn) para cada grupo.', 'Con dos premisas con «algunos» no se puede concluir nada.', '«Algunos A no son B» no es lo mismo que «ningún A es B».'],
+      ordenacion: ['Dibuja una línea y coloca a cada persona según las pistas.', 'Empieza por la pista que relaciona a la persona que ya tienes colocada.', 'Comprueba al final que todas las pistas se cumplen.'],
+      calendario: ['Convierte todo a días respecto a «hoy»: ayer = −1, anteayer = −2, pasado mañana = +2.', 'Calcula primero qué día es hoy y luego avanza o retrocede.', 'Para saltos largos, usa que cada 7 días se repite el mismo día de la semana.'],
+    },
+  },
+  abstracto: {
+    intro: 'No necesita conocimientos: se trata de detectar qué cambia entre figuras. Revisa siempre los mismos aspectos en el mismo orden.',
+    tipos: {
+      series: ['Revisa uno a uno: forma, giro, posición de los elementos, número de elementos y relleno.', 'Para los giros, sigue un detalle concreto (una punta, un punto) de figura en figura.', 'Puede haber dos o tres reglas a la vez: comprueba la respuesta con todas.', 'Descarta opciones que fallan en una sola regla.'],
+      matrices: ['Mira primero las filas y luego las columnas.', 'Suele haber una regla de «cada elemento aparece una vez por fila y columna», como un sudoku.', 'Separa los aspectos: qué forma, qué relleno y cuántos elementos faltan.'],
+      dominos: ['Analiza por separado la parte de arriba y la de abajo.', 'Los valores van de 0 a 6 y después del 6 viene el 0.', 'Si no hay patrón vertical, prueba cruzado: abajo de una ficha con arriba de la siguiente.'],
+      intrusa: ['Busca lo que comparten casi todas: número de lados, relleno, puntos, giro.', 'Si todas parecen iguales pero giradas, una puede ser su imagen en el espejo.', 'Para detectar el espejo, fíjate hacia qué lado queda un detalle asimétrico.'],
+    },
+  },
+};

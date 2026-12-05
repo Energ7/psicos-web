@@ -1,6 +1,6 @@
 // Datos guardados en el móvil (localStorage)
 const Store = (() => {
-  const K = { ses: 'psi.sesiones', det: 'psi.det.', fail: 'psi.falladas', set: 'psi.ajustes', fav: 'psi.favoritos', last: 'psi.ultimaConfig' };
+  const K = { ses: 'psi.sesiones', det: 'psi.det.', fail: 'psi.falladas', set: 'psi.ajustes', fav: 'psi.favoritos', last: 'psi.ultimaConfig', cla: 'psi.clases', vis: 'psi.clasesVistas' };
   const MAX_DET = 25; // sesiones con detalle completo para revisar
   const get = (k, def) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : def; } catch (e) { return def; } };
   const set = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { console.warn('Sin espacio', e); return false; } };
@@ -40,8 +40,12 @@ const Store = (() => {
     guardarFavoritos(f) { set(K.fav, f); },
     ultimaConfig(area) { return get(K.last, {})[area] || null; },
     guardarUltimaConfig(area, cfg) { const l = get(K.last, {}); l[area] = cfg; set(K.last, l); },
+    clasesPropias() { return get(K.cla, []); },
+    guardarClasesPropias(c) { set(K.cla, c); },
+    vistas() { return get(K.vis, []); },
+    marcarVista(id, on) { const v = new Set(this.vistas()); on ? v.add(id) : v.delete(id); set(K.vis, [...v]); },
     exportar() {
-      return JSON.stringify({ app: 'psicos', v: 1, fecha: new Date().toISOString(), ajustes: this.ajustes(), sesiones: this.sesiones(), falladas: this.falladas(), favoritos: this.favoritos() });
+      return JSON.stringify({ app: 'psicos', v: 1, fecha: new Date().toISOString(), ajustes: this.ajustes(), sesiones: this.sesiones(), falladas: this.falladas(), favoritos: this.favoritos(), clases: this.clasesPropias(), vistas: this.vistas() });
     },
     importar(txt) {
       const d = JSON.parse(txt);
@@ -52,6 +56,8 @@ const Store = (() => {
       set(K.ses, todas);
       if (Array.isArray(d.falladas)) { set(K.fail, []); this.anadirFalladas(d.falladas); }
       if (Array.isArray(d.favoritos)) set(K.fav, d.favoritos);
+      if (Array.isArray(d.clases)) { const c = this.clasesPropias(); const ids = new Set(c.map((x) => x.id)); set(K.cla, c.concat(d.clases.filter((x) => !ids.has(x.id)))); }
+      if (Array.isArray(d.vistas)) set(K.vis, [...new Set(this.vistas().concat(d.vistas))]);
       if (d.ajustes) set(K.set, { ...this.ajustes(), ...d.ajustes });
       return todas.length - actuales.length;
     },

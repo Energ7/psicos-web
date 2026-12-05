@@ -49,7 +49,7 @@
     render();
   }
   function render() {
-    const r = { inicio: vInicio, config: vConfig, test: vTest, resultados: vResultados, stats: vStats, ajustes: vAjustes, historial: vHistorial }[S.screen];
+    const r = { inicio: vInicio, config: vConfig, test: vTest, resultados: vResultados, stats: vStats, ajustes: vAjustes, historial: vHistorial, clases: vClases, video: vVideo, consejos: vConsejos }[S.screen];
     app.innerHTML = r();
     if (S.screen === 'stats') dibujarStats();
     if (S.screen === 'test') actualizarTimer();
@@ -105,6 +105,9 @@
       </div>
       ${debil ? `<div class="card weak" style="margin-top:14px"><b>Área a reforzar:</b> ${AREAS[debil.a].nombre} (${Math.round(debil.p * 100)}% de aciertos en 30 días). <a href="#" data-act="config" data-area="${debil.a}">Practicar ahora</a></div>` : ''}
       ${favs.length ? `<h2>Favoritos</h2>${favs.map((f, i) => `<button class="list-btn" data-act="fav" data-i="${i}"><span>★</span><span class="grow"><b>${U.esc(f.nombre)}</b><br><small>${descCfg(f.cfg)}</small></span></button>`).join('')}` : ''}
+      <h2>Aprende</h2>
+      <button class="list-btn" data-act="ir" data-to="clases"><span>▶</span><span class="grow"><b>Clases</b><br><small>Vídeos explicativos</small></span>${clasesPendientes() ? `<span class="badge">${clasesPendientes()}</span>` : ''}</button>
+      <button class="list-btn" data-act="consejos" data-area=""><span>💡</span><span class="grow"><b>Consejos</b><br><small>Trucos para cada tipo de psicotécnico</small></span></button>
       <h2>Más</h2>
       <button class="list-btn" data-act="config" data-area="repaso" ${fall ? '' : 'disabled'}><span>↺</span><span class="grow"><b>Repasar falladas</b><br><small>Preguntas que fallaste o dejaste en blanco</small></span>${fall ? `<span class="badge">${fall}</span>` : ''}</button>
       <button class="list-btn" data-act="ir" data-to="stats"><span>📈</span><span class="grow"><b>Registro y estadísticas</b><br><small>Diario, semanal y mensual</small></span></button>
@@ -149,6 +152,7 @@
     const tiempo = c.tiempoModo === 'total' ? `<div class="field"><span class="lbl">Minutos en total</span>${stepper('tiempoTotal', c.tiempoTotal, 1, 180)}<small>≈ ${U.fmtNum(Math.round((c.tiempoTotal * 60) / Math.max(1, nTot)))} s por pregunta</small></div>`
       : c.tiempoModo === 'pregunta' ? `<div class="field"><span class="lbl">Segundos por pregunta</span>${stepper('tiempoPregunta', c.tiempoPregunta, 5, 600, 5)}<small>Al agotarse pasa sola a la siguiente (no se puede volver atrás). Total ≈ ${U.fmtTime(c.tiempoPregunta * nTot)}</small></div>` : '';
     return `${top(titulo)}
+      ${AREAS[c.area] || c.area === 'mixto' ? `<button class="list-btn" data-act="consejos" data-area="${AREAS[c.area] ? c.area : ''}"><span>💡</span><span class="grow"><b>Consejos</b> para ${AREAS[c.area] ? AREAS[c.area].nombre.toLowerCase() : 'el examen'}</span><span>›</span></button>` : ''}
       <div class="card">
         ${tipos}
         <div class="field"><span class="lbl">Dificultad</span>${seg('dif', c.dif, [[1, 'Fácil'], [2, 'Media'], [3, 'Difícil']])}</div>
@@ -436,6 +440,102 @@
   let rzT;
   window.addEventListener('resize', () => { clearTimeout(rzT); rzT = setTimeout(() => { if (S.screen === 'stats') dibujarStats(); }, 150); });
 
+  // ---------- CLASES ----------
+  let CLASES_FIJAS = [];
+  async function cargarClases() {
+    try { const r = await fetch('datos/clases.json'); const d = await r.json(); CLASES_FIJAS = (d.clases || []).map((c, i) => ({ id: c.id || 'f' + i + '-' + (c.url || ''), ...c, fija: true })); } catch (e) { CLASES_FIJAS = []; }
+  }
+  const todasClases = () => CLASES_FIJAS.concat(Store.clasesPropias());
+  const clasesPendientes = () => { const v = new Set(Store.vistas()); return todasClases().filter((c) => !v.has(c.id)).length; };
+  function videoInfo(url) {
+    let m;
+    const u = String(url || '').trim();
+    if ((m = u.match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/|v\/))([\w-]{11})/))) {
+      const corto = /\/shorts\//.test(u);
+      return { tipo: 'youtube', id: m[1], corto, embed: `https://www.youtube-nocookie.com/embed/${m[1]}?rel=0&playsinline=1&modestbranding=1`, abrir: `https://www.youtube.com/watch?v=${m[1]}`, mini: `https://i.ytimg.com/vi/${m[1]}/mqdefault.jpg` };
+    }
+    if ((m = u.match(/vimeo\.com\/(?:video\/)?(\d+)/))) return { tipo: 'vimeo', id: m[1], embed: `https://player.vimeo.com/video/${m[1]}`, abrir: `https://vimeo.com/${m[1]}` };
+    if (/^https?:\/\//.test(u)) return { tipo: 'enlace', abrir: u };
+    return null;
+  }
+  const NOMBRE_AREA = (a) => (AREAS[a] ? AREAS[a].nombre : 'General');
+  function vClases() {
+    const lista = todasClases();
+    const vistas = new Set(Store.vistas());
+    const filtro = S.clasesFiltro || '';
+    const grupos = ['general', ...AREA_KEYS];
+    const filtrada = lista.filter((c) => !filtro || (c.area || 'general') === filtro);
+    const tarjeta = (c) => {
+      const v = videoInfo(c.url);
+      const vista = vistas.has(c.id);
+      return `<button class="clase" data-act="vervideo" data-id="${U.esc(c.id)}">
+        <span class="mini" style="--c:${AREAS[c.area] ? AREAS[c.area].color : 'var(--brand)'}">${v && v.mini ? `<img src="${U.esc(v.mini)}" alt="" loading="lazy" onerror="this.remove()">` : ''}<i>▶</i></span>
+        <span class="grow"><b>${U.esc(c.titulo || 'Sin título')}</b><br><small>${NOMBRE_AREA(c.area)}${c.duracion ? ' · ' + U.esc(c.duracion) : ''}</small></span>
+        ${vista ? '<span class="okc" title="Vista">✓</span>' : ''}</button>`;
+    };
+    let cuerpo;
+    if (!lista.length) cuerpo = `<div class="card"><p><b>Aún no hay clases.</b></p><p class="muted">Sube tus vídeos a YouTube (puedes ponerlos como «Oculto» para que solo se vean con el enlace) y añádelos aquí con el botón de abajo, pegando el enlace.</p></div>`;
+    else if (!filtrada.length) cuerpo = '<div class="card muted">No hay clases en esta área.</div>';
+    else cuerpo = grupos.map((g) => { const cs = filtrada.filter((c) => (c.area || 'general') === g); return cs.length ? `<h3>${NOMBRE_AREA(g)}</h3>${cs.map(tarjeta).join('')}` : ''; }).join('');
+    return `${top('Clases')}
+      <div class="chips" style="margin:6px 0 4px"><button class="chip ${!filtro ? 'on' : ''}" data-act="clasefiltro" data-k="">Todas</button>${grupos.map((g) => `<button class="chip ${filtro === g ? 'on' : ''}" data-act="clasefiltro" data-k="${g}">${g === 'general' ? 'General' : AREAS[g].corto}</button>`).join('')}</div>
+      ${cuerpo}
+      <button class="btn sec block" data-act="nuevaclase" style="margin-top:14px">+ Añadir vídeo</button>`;
+  }
+  function vVideo() {
+    const c = todasClases().find((x) => x.id === S.videoId);
+    if (!c) return `${top('Clase', 'clases')}<div class="card">No se encuentra esta clase.</div>`;
+    const v = videoInfo(c.url);
+    const vista = Store.vistas().includes(c.id);
+    const reproductor = v && v.embed
+      ? `<div class="video ${v.corto ? 'corto' : ''}"><iframe src="${U.esc(v.embed)}" title="${U.esc(c.titulo || 'Vídeo')}" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`
+      : `<div class="card">Este enlace no se puede ver dentro de la app.</div>`;
+    return `${top(U.esc(c.titulo || 'Clase'), 'clases')}
+      ${reproductor}
+      <p class="muted">${NOMBRE_AREA(c.area)}${c.duracion ? ' · ' + U.esc(c.duracion) : ''}</p>
+      ${c.descripcion ? `<p>${U.esc(c.descripcion)}</p>` : ''}
+      <label class="switch card"><span><b>Marcar como vista</b></span><input type="checkbox" data-act="vista" data-id="${U.esc(c.id)}" ${vista ? 'checked' : ''}></label>
+      <div class="row">${v && v.abrir ? `<a class="btn ghost" href="${U.esc(v.abrir)}" target="_blank" rel="noopener" data-act="abrirext" data-url="${U.esc(v.abrir)}">Abrir en ${v.tipo === 'youtube' ? 'YouTube' : v.tipo === 'vimeo' ? 'Vimeo' : 'el navegador'}</a>` : ''}
+      ${AREAS[c.area] ? `<button class="btn" data-act="config" data-area="${c.area}">Practicar ${AREAS[c.area].corto.toLowerCase()}</button>` : ''}</div>
+      ${!c.fija ? `<div class="row" style="margin-top:10px"><button class="btn sec" data-act="editarclase" data-id="${U.esc(c.id)}">Editar</button><button class="btn danger" data-act="borrarclase" data-id="${U.esc(c.id)}">Borrar</button></div>` : ''}`;
+  }
+  function formClase(c) {
+    const m = modal(`<h2 style="margin-top:0">${c ? 'Editar vídeo' : 'Añadir vídeo'}</h2>
+      <div class="field"><label for="cl-url">Enlace del vídeo (YouTube o Vimeo)</label><input type="text" id="cl-url" inputmode="url" style="width:100%" placeholder="https://youtu.be/…" value="${c ? U.esc(c.url) : ''}"></div>
+      <div class="field"><label for="cl-tit">Título</label><input type="text" id="cl-tit" style="width:100%" value="${c ? U.esc(c.titulo) : ''}"></div>
+      <div class="field"><label for="cl-area">Área</label><select id="cl-area" style="width:100%">${['general', ...AREA_KEYS].map((g) => `<option value="${g}" ${c && c.area === g ? 'selected' : ''}>${NOMBRE_AREA(g)}</option>`).join('')}</select></div>
+      <div class="field"><label for="cl-desc">Descripción (opcional)</label><textarea id="cl-desc" style="font-family:inherit;font-size:16px;min-height:80px">${c ? U.esc(c.descripcion || '') : ''}</textarea></div>
+      <div class="row"><button class="btn" id="ok">Guardar</button><button class="btn sec" id="cl">Cancelar</button></div>`);
+    m.querySelector('#cl').onclick = cerrarModal;
+    m.querySelector('#ok').onclick = () => {
+      const url = m.querySelector('#cl-url').value.trim();
+      if (!videoInfo(url)) { toast('Pega un enlace válido (https://…)'); return; }
+      const datos = { url, titulo: m.querySelector('#cl-tit').value.trim() || 'Clase', area: m.querySelector('#cl-area').value, descripcion: m.querySelector('#cl-desc').value.trim() };
+      const lista = Store.clasesPropias();
+      if (c) { const i = lista.findIndex((x) => x.id === c.id); if (i >= 0) lista[i] = { ...lista[i], ...datos }; }
+      else lista.push({ id: 'c' + Date.now(), ...datos });
+      Store.guardarClasesPropias(lista);
+      cerrarModal(); toast('Vídeo guardado'); render();
+    };
+  }
+
+  // ---------- CONSEJOS ----------
+  function vConsejos() {
+    const foco = S.consejosArea;
+    const lista = (xs) => `<ul class="tips">${xs.map((t) => `<li>${U.esc(t)}</li>`).join('')}</ul>`;
+    const area = (a) => {
+      const C = CONSEJOS[a];
+      return `<details class="rev area-tips" style="--c:${AREAS[a].color}" ${foco === a ? 'open' : ''} id="cons-${a}"><summary><span class="dot" style="background:${AREAS[a].color}"></span><b style="flex:1">${AREAS[a].nombre}</b><span>›</span></summary>
+        <p class="muted">${U.esc(C.intro)}</p>
+        ${Object.entries(C.tipos).map(([k, tips]) => `<h3>${GEN[a].tipos[k] ? GEN[a].tipos[k].nombre : k}</h3>${lista(tips)}`).join('')}
+        <button class="btn sec block" data-act="config" data-area="${a}" style="margin-top:8px">Practicar ${AREAS[a].nombre.toLowerCase()}</button></details>`;
+    };
+    return `${top('Consejos')}
+      <div class="card" ${foco ? '' : ''}><h3 style="margin-top:0">${CONSEJOS.general.titulo}</h3>${lista(CONSEJOS.general.puntos)}</div>
+      <h2>Por área</h2>
+      ${AREA_KEYS.map(area).join('')}`;
+  }
+
   // ---------- AJUSTES ----------
   function vAjustes() {
     const a = Store.ajustes();
@@ -577,6 +677,14 @@
   function clampInput(k, v, min, max) { return Math.min(max, Math.max(min, v)); }
   const A = {
     ir: (d) => ir(d.to),
+    clasefiltro: (d) => { S.clasesFiltro = d.k; render(); },
+    vervideo: (d) => { S.videoId = d.id; ir('video'); },
+    nuevaclase: () => formClase(null),
+    editarclase: (d) => formClase(Store.clasesPropias().find((x) => x.id === d.id)),
+    borrarclase: async (d) => { if (await confirmar('¿Borrar este vídeo?', 'Se quitará de la lista de clases (el vídeo sigue en YouTube).', 'Borrar', 'Cancelar')) { Store.guardarClasesPropias(Store.clasesPropias().filter((x) => x.id !== d.id)); ir('clases'); } },
+    vista: (d, el) => { Store.marcarVista(d.id, el.checked); },
+    abrirext: (d) => { if (isNative) { window.location.href = d.url; } else { window.open(d.url, '_blank', 'noopener'); } },
+    consejos: (d) => { S.consejosArea = d.area || ''; ir('consejos'); if (d.area) setTimeout(() => { const el = document.getElementById('cons-' + d.area); if (el) el.scrollIntoView({ block: 'start' }); }, 50); },
     config: (d) => {
       const area = d.area;
       if (area === 'repaso' && !Store.falladas().length) { toast('No tienes preguntas falladas'); return; }
@@ -654,7 +762,7 @@
       if (!$('#modal').hidden) { cerrarModal(); return; }
       if (S.screen === 'test') { S.test.paused = true; render(); return; }
       if (S.screen === 'inicio') { AppP.exitApp(); return; }
-      ir(S.screen === 'config' && S.cfg ? 'inicio' : 'inicio');
+      ir(S.screen === 'video' ? 'clases' : 'inicio');
     });
     AppP.addListener('appStateChange', ({ isActive }) => { if (!isActive && S.screen === 'test' && S.test && !S.test.paused) { S.test.paused = true; render(); } });
   }
@@ -666,7 +774,7 @@
   }
   (async () => {
     aplicarTema();
-    await GEN.verbal.cargar();
+    await Promise.all([GEN.verbal.cargar(), cargarClases()]);
     render();
   })();
 
