@@ -168,9 +168,20 @@
   // ---------- GENERAR PREGUNTAS ----------
   function generar(c) {
     const qs = [];
-    const gen1 = (area, tipos) => {
-      const k = U.pick(tipos);
-      const q = GEN[area].tipos[k].fn(c.dif);
+    const usadas = new Set();
+    const vistas = Store.vistasQ();
+    // Genera una pregunta evitando las ya vistas en sesiones anteriores y las de este test
+    const gen1 = (area, tipo) => {
+      let q = null, mejor = null;
+      for (let k = 0; k < 40; k++) {
+        q = GEN[area].tipos[tipo].fn(c.dif);
+        const f = U.firma(q);
+        if (usadas.has(f)) continue;
+        mejor = mejor || q;
+        if (!vistas.has(f)) { mejor = q; break; }
+      }
+      q = mejor || q;
+      usadas.add(U.firma(q));
       return q;
     };
     if (c.area === 'repaso') {
@@ -178,15 +189,16 @@
     }
     if (c.area === 'mixto') {
       for (const a of c.areasSel) {
-        const tipos = Object.keys(GEN[a].tipos);
-        const orden = U.shuffle(tipos);
-        for (let i = 0; i < c.nPorArea; i++) qs.push(gen1(a, [orden[i % orden.length]]));
+        const orden = U.shuffle(Object.keys(GEN[a].tipos));
+        for (let i = 0; i < c.nPorArea; i++) qs.push(gen1(a, orden[i % orden.length]));
       }
+      Store.guardarUsoBanco();
       return c.orden === 'mezclado' ? U.shuffle(qs) : qs;
     }
     // Reparte los tipos elegidos de forma equilibrada
     const orden = U.shuffle(c.tipos);
-    for (let i = 0; i < c.n; i++) qs.push(gen1(c.area, [orden[i % orden.length]]));
+    for (let i = 0; i < c.n; i++) qs.push(gen1(c.area, orden[i % orden.length]));
+    Store.guardarUsoBanco();
     return U.shuffle(qs);
   }
 
@@ -196,7 +208,7 @@
     try { qs = generar(c); } catch (e) { console.error(e); toast('Error al generar las preguntas'); return; }
     if (!qs.length) { toast('No hay preguntas para este test'); return; }
     Store.guardarUltimaConfig(c.area, c);
-    S.test = { cfg: c, qs, ans: qs.map(() => null), t: qs.map(() => 0), cur: 0, elapsed: 0, paused: false, locked: new Set(), revealed: new Set(), inicio: Date.now() };
+    S.test = { cfg: c, qs, ans: qs.map(() => null), t: qs.map(() => 0), cur: 0, elapsed: 0, paused: false, locked: new Set(), revealed: new Set(), memoOk: new Set(), memoT: 0, inicio: Date.now() };
     S.screen = 'test';
     render();
     iniciarTimer();
@@ -212,13 +224,24 @@
       const T = S.test;
       if (!T || T.paused || S.screen !== 'test') return;
       T.elapsed += dt;
+      const qc = T.qs[T.cur];
+      if (qc.memo && !T.memoOk.has(T.cur)) {
+        // fase de memorizar: no cuenta como tiempo de la pregunta
+        T.memoT += dt;
+        const quedan = Math.ceil((qc.memoSeg || 15) - T.memoT);
+        const me = $('#memot'); if (me) me.textContent = `${Math.max(0, quedan)} s`;
+        if (quedan <= 0) { T.memoOk.add(T.cur); render(); }
+        const lt0 = limiteTotal(); if (lt0 && T.elapsed >= lt0) { toast('Se acabó el tiempo'); finalizar(); return; }
+        actualizarTimer();
+        return;
+      }
       if (!T.locked.has(T.cur) && !T.revealed.has(T.cur)) T.t[T.cur] += dt;
       const lt = limiteTotal(), lp = limitePregunta();
       if (lt && T.elapsed >= lt) { toast('Se acabó el tiempo'); finalizar(); return; }
       if (lp && T.t[T.cur] >= lp && !T.locked.has(T.cur)) {
         T.locked.add(T.cur);
         vibrar(40);
-        if (T.cur < T.qs.length - 1) { T.cur++; render(); } else { finalizar(); return; }
+        if (T.cur < T.qs.length - 1) { T.cur++; T.memoT = 0; render(); } else { finalizar(); return; }
       }
       actualizarTimer();
     }, 250);
@@ -244,6 +267,12 @@
     if (T.paused) {
       return `<div class="tbar"><div class="prog"><b>${i + 1}/${n}</b></div><div class="timer" id="timer"></div></div>
         <div class="pausa"><h1>En pausa</h1><p class="muted">El cronómetro está parado.</p><br><button class="btn" data-act="pausa">Continuar</button><br><br><button class="btn ghost" data-act="salirtest">Salir sin guardar</button></div>`;
+    }
+    if (q.memo && !T.memoOk.has(i) && !T.locked.has(i) && T.ans[i] === null) {
+      return `<div class="tbar"><button class="icon-btn" data-act="pausa" aria-label="Pausa">Ⅱ</button><div class="prog"><b>${i + 1}</b> de ${n}<div class="barra"><i style="width:${((i + 1) / n) * 100}%"></i></div></div><div class="timer" id="timer"></div></div>
+        <div class="card" style="--c:${AREAS[q.area].color}"><div class="row" style="justify-content:space-between"><span class="qtag">${AREAS[q.area].nombre} · ${q.tipo}</span><span class="qtime warn" id="memot">${Math.ceil((q.memoSeg || 15) - T.memoT)} s</span></div>
+        <div class="enun">${q.memo}</div><p class="muted">Cuando se acabe el tiempo, los datos desaparecerán y verás la pregunta.</p></div>
+        <div class="tnav"><div class="in"><button class="btn" data-act="memook">Ya lo he memorizado ›</button></div></div>`;
     }
     const revel = c.practica && T.revealed.has(i);
     const figs = q.opcionesHtml;
@@ -288,7 +317,7 @@
   function siguiente() {
     const T = S.test;
     if (T.cfg.tiempoModo === 'pregunta') T.locked.add(T.cur);
-    if (T.cur < T.qs.length - 1) { T.cur++; window.scrollTo(0, 0); render(); }
+    if (T.cur < T.qs.length - 1) { T.cur++; T.memoT = 0; window.scrollTo(0, 0); render(); }
     else finalizar(true);
   }
   async function finalizar(preguntar) {
@@ -319,6 +348,7 @@
     const resumen = { id: 's' + Date.now(), ts: Date.now(), dur: Math.round(T.elapsed), area: c.area, dif: c.dif, n, ok: res.ok, ko: res.ko, bl: res.bl, nota: Math.round(nota * 100) / 100, penal: c.penal, areas: res.areas, desc: descCfg(c) };
     const detalle = { cfg: c, qs: T.qs.map(({ key, ts, ...q }) => q), ans: T.ans, t: T.t.map((x) => Math.round(x * 10) / 10) };
     Store.guardarSesion(resumen, detalle);
+    Store.registrarVistasQ(T.qs.filter((q, i) => T.ans[i] !== null || T.t[i] > 3).map((q) => U.firma(q)));
     if (c.area === 'repaso') Store.quitarFalladas(acertadasRepaso);
     Store.anadirFalladas(fall.map(({ key, ts, ...q }) => q));
     S.res = { resumen, detalle };
@@ -336,6 +366,7 @@
       const col = { ok: 'var(--ok)', ko: 'var(--ko)', bl: 'var(--bl)' }[st];
       const opts = q.opciones.map((o, k) => `<div class="opt ${k === q.correcta ? 'right' : k === a ? 'wrong' : ''}"><span class="l">${'ABCD'[k]}</span><span>${q.opcionesHtml ? o : U.esc(o)}</span></div>`).join('');
       return `<details class="rev"><summary><span class="dot" style="background:${col}"></span><span style="flex:1"><b>${i + 1}.</b> ${q.tipo}</span><small>${U.fmtTime(det.t[i])}</small></summary>
+        ${q.memo ? `<div class="explic" style="border-color:var(--line);margin-top:0">${q.memo}</div>` : ''}
         <div class="enun" style="font-size:16px">${q.html ? q.enunciado : U.esc(q.enunciado)}</div>
         <div class="opts ${q.opcionesHtml ? 'figs' : ''}">${opts}</div>
         <div class="explic"><b>${st === 'ok' ? '✓ Correcta' : st === 'ko' ? '✗ Fallada' : 'En blanco'}</b><br>${U.esc(q.explicacion)}</div></details>`;
@@ -690,7 +721,8 @@
       if (area === 'repaso' && !Store.falladas().length) { toast('No tienes preguntas falladas'); return; }
       S.cfg = { ...cfgDefecto(area), ...(Store.ultimaConfig(area) || {}) };
       if (area === 'repaso') S.cfg.n = Math.min(S.cfg.n || 20, Store.falladas().length);
-      if (AREAS[area]) S.cfg.tipos = (S.cfg.tipos || []).filter((t) => GEN[area].tipos[t]); if (AREAS[area] && !S.cfg.tipos.length) S.cfg.tipos = Object.keys(GEN[area].tipos);
+      if (AREAS[area]) S.cfg.tipos = S.cfg.tiposVer === 2 ? (S.cfg.tipos || []).filter((t) => GEN[area].tipos[t]) : Object.keys(GEN[area].tipos);
+      S.cfg.tiposVer = 2; if (AREAS[area] && !S.cfg.tipos.length) S.cfg.tipos = Object.keys(GEN[area].tipos);
       ir('config');
     },
     cfgset: (d) => { const v = isNaN(Number(d.v)) ? d.v : Number(d.v); S.cfg[d.k] = v; render(); },
@@ -707,9 +739,10 @@
     fav: (d) => { const f = Store.favoritos()[Number(d.i)]; if (!f) return; if (f.cfg.area === 'repaso') { f.cfg.n = Math.min(f.cfg.n, Store.falladas().length); if (!f.cfg.n) { toast('No hay falladas'); return; } } empezar(JSON.parse(JSON.stringify(f.cfg))); },
     borrarfav: (d) => { const f = Store.favoritos(); f.splice(Number(d.i), 1); Store.guardarFavoritos(f); render(); },
     resp: (d) => responder(Number(d.k)),
+    memook: () => { S.test.memoOk.add(S.test.cur); render(); },
     borrar: () => { S.test.ans[S.test.cur] = null; render(); },
     next: () => siguiente(),
-    prev: () => { const T = S.test; if (T.cur > 0 && T.cfg.tiempoModo !== 'pregunta') { T.cur--; render(); } },
+    prev: () => { const T = S.test; if (T.cur > 0 && T.cfg.tiempoModo !== 'pregunta') { T.cur--; T.memoT = 0; render(); } },
     pausa: () => { S.test.paused = !S.test.paused; render(); },
     finalizar: () => finalizar(true),
     salirtest: async () => { if (await confirmar('¿Salir sin guardar?', 'Se perderá este test.', 'Salir', 'Seguir')) { pararTimer(); S.test = null; ir('inicio'); } },
@@ -717,7 +750,7 @@
       const T = S.test;
       const m = modal(`<h2 style="margin-top:0">Ir a la pregunta</h2><div class="mapa">${T.qs.map((_, i) => `<button class="${T.ans[i] !== null ? 'done' : ''} ${i === T.cur ? 'cur' : ''}" data-i="${i}">${i + 1}</button>`).join('')}</div><p class="muted">Verde: respondidas.</p><button class="btn sec block" id="cl">Cerrar</button>`);
       m.querySelector('#cl').onclick = cerrarModal;
-      m.querySelectorAll('.mapa button').forEach((b) => (b.onclick = () => { T.cur = Number(b.dataset.i); cerrarModal(); render(); }));
+      m.querySelectorAll('.mapa button').forEach((b) => (b.onclick = () => { T.cur = Number(b.dataset.i); T.memoT = 0; cerrarModal(); render(); }));
     },
     repetir: () => empezar(JSON.parse(JSON.stringify(S.res.detalle.cfg))),
     versesion: (d) => { const det = Store.detalle(d.id); const r = Store.sesiones().find((s) => s.id === d.id); if (det && r) { S.res = { resumen: r, detalle: det }; ir('resultados'); } },

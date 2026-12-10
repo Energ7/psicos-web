@@ -121,6 +121,128 @@
     });
   }
 
+
+  // ---------- Sumas contiguas ----------
+  function sumas(dif) {
+    const [rows, cols] = [[5, 8], [6, 10], [8, 10]][dif - 1];
+    const g = Array.from({ length: rows }, () => Array.from({ length: cols }, () => U.rnd(0, 9)));
+    const objetivos = dif === 3 ? U.sample([9, 10, 11, 12, 13], 2).sort((a, b) => a - b) : [U.pick([7, 8, 9, 10, 11, 12, 13])];
+    let n = 0;
+    const filas = [];
+    g.forEach((r, i) => { let k = 0; for (let j = 0; j < cols - 1; j++) if (objetivos.includes(r[j] + r[j + 1])) { n++; k++; } filas.push(k); });
+    const grid = `<div class="grid-sim mono" style="grid-template-columns:repeat(${cols},1fr)">${g.flat().map((d) => `<span>${d}</span>`).join('')}</div>`;
+    return U.mkQ({
+      area: 'atencion', tipo: 'Sumas contiguas', html: true,
+      enunciado: `¿Cuántas parejas de números <b>seguidos en la misma fila</b> suman <b>${objetivos.join(' o ')}</b>?${grid}`,
+      correct: n, wrong: U.near(n, { min: 0, spread: 2 }), keepOrder: true,
+      explicacion: `Hay ${n} parejas (por filas: ${filas.join(', ')}). Truco: recorre cada fila sumando cada número con el de su derecha.`,
+    });
+  }
+
+  // ---------- Tachar números (resistencia a la fatiga) ----------
+  function tachar(dif) {
+    const [rows, cols] = [[6, 10], [8, 12], [10, 13]][dif - 1];
+    const objetivos = U.sample('0123456789'.split(''), dif + 1).sort();
+    const cells = Array.from({ length: rows * cols }, () => String(U.rnd(0, 9)));
+    const n = cells.filter((c) => objetivos.includes(c)).length;
+    const grid = `<div class="grid-sim mono" style="grid-template-columns:repeat(${cols},1fr)">${cells.map((c) => `<span>${c}</span>`).join('')}</div>`;
+    const det = objetivos.map((o) => `${o}: ${cells.filter((c) => c === o).length}`).join(', ');
+    return U.mkQ({
+      area: 'atencion', tipo: 'Tachar números', html: true,
+      enunciado: `¿Cuántas veces aparecen en total los números <b class="mono">${objetivos.join(', ')}</b>?${grid}`,
+      correct: n, wrong: U.near(n, { min: 0, spread: 3 }), keepOrder: true,
+      explicacion: `En total ${n} (${det}). Truco: busca todos a la vez fila a fila, sin repasar cada número por separado.`,
+    });
+  }
+
+  // ---------- Código palabra-número ----------
+  const PAL_COD = ['MARIPOSA', 'CABALLERO', 'TELEFONISTA', 'PERIODISTA', 'CAMIONERO', 'BOLIGRAFO', 'MANDARINA', 'PANTALONES', 'CARPINTERO', 'ESTUDIANTE', 'GIRASOLES', 'MOCHILERO', 'DESPERTAR', 'COMPLETAR', 'TRIBUNALES', 'ORDENADOR', 'CANDELABRO', 'SOMBRERO', 'PERSIANA', 'FUNCIONARIO', 'CALENDARIO', 'AVENTURERO', 'MERCADILLO', 'PRESIDENTE', 'LIMONERO', 'FAROLILLO', 'GUARDIAN', 'TORMENTA', 'BICICLETA', 'MAQUINISTA'];
+  function codigoPalabra(dif) {
+    let w, map, letras;
+    for (let k = 0; k < 50; k++) {
+      w = U.pick(PAL_COD);
+      letras = [...new Set(w.split(''))];
+      if (letras.length <= 10) break;
+    }
+    const dig = '1234567890'.split('');
+    map = Object.fromEntries(letras.map((l, i) => [l, dig[i]]));
+    const num = w.split('').map((l) => map[l]).join('');
+    const len = [4, 6, 8][dif - 1];
+    const pal = Array.from({ length: len }, () => U.pick(letras)).join('');
+    const cod = pal.split('').map((l) => map[l]).join('');
+    const wrong = new Set();
+    let g = 0;
+    while (wrong.size < 3 && g++ < 100) {
+      const a = pal.split('');
+      if (Math.random() < 0.5) { const i = U.rnd(0, len - 2); [a[i], a[i + 1]] = [a[i + 1], a[i]]; } else { const i = U.rnd(0, len - 1); a[i] = U.pick(letras.filter((l) => l !== a[i])); }
+      const x = a.join(''); if (x !== pal) wrong.add(x);
+    }
+    return U.mkQ({
+      area: 'atencion', tipo: 'Código palabra-número', html: true,
+      enunciado: `La palabra <b class="mono">${w}</b> es al número <b class="mono">${num}</b> como el número <b class="mono">${cod}</b> es a…`,
+      correct: pal, wrong: [...wrong],
+      explicacion: `Cada letra nueva recibe el siguiente número: ${letras.map((l) => `${l}=${map[l]}`).join(', ')}. ${cod} → ${pal}.`,
+    });
+  }
+
+  // ---------- Memoria ----------
+  const NOM = ['Laura Gómez', 'Pablo Ruiz', 'Marta Ortega', 'Raúl Navarro', 'Elena Vidal', 'Sergio Molina', 'Nuria Castro', 'Iván Serrano', 'Carmen Rubio', 'Óscar Delgado', 'Patricia León', 'Andrés Prieto'];
+  const CIU = ['Cádiz', 'Jaén', 'Huelva', 'Córdoba', 'Málaga', 'Granada', 'Almería', 'Sevilla', 'Badajoz', 'Murcia', 'Toledo', 'Cuenca'];
+  const COL = ['rojo', 'azul', 'gris', 'verde', 'blanco', 'negro', 'amarillo', 'granate'];
+  const VEH = ['furgoneta', 'motocicleta', 'turismo', 'camión', 'bicicleta', 'autobús'];
+  const OBJ = ['una mochila', 'un paraguas', 'una carpeta', 'un maletín', 'una caja', 'un portátil', 'una bolsa de deporte'];
+  const CONS = 'BCDFGHJKLMNPRSTVWXYZ';
+  // Variantes parecidas de un código: cambia un carácter o intercambia dos seguidos
+  function mutar(val, n) {
+    const out = new Set();
+    let g = 0;
+    while (out.size < n && g++ < 200) {
+      const a = val.split('');
+      const pos = a.map((c, i) => i).filter((i) => a[i] !== ' ');
+      if (Math.random() < 0.5) {
+        const i = U.pick(pos);
+        a[i] = /\d/.test(a[i]) ? String((Number(a[i]) + U.rnd(1, 9)) % 10) : U.pick(CONS.replace(a[i], ''));
+      } else {
+        const i = U.pick(pos.filter((k) => pos.includes(k + 1)));
+        if (i === undefined) continue;
+        [a[i], a[i + 1]] = [a[i + 1], a[i]];
+      }
+      const x = a.join('');
+      if (x !== val) out.add(x);
+    }
+    return [...out];
+  }
+  function memoria(dif) {
+    const mat = () => `${U.rnd(1000, 9999)} ${Array.from({ length: 3 }, () => U.pick(CONS)).join('')}`;
+    const h = U.rnd(7, 21), m = U.pick([0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55]);
+    const hora = `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+    const datos = [
+      ['Nombre', U.pick(NOM), () => U.sample(NOM, 4)],
+      ['Ciudad', U.pick(CIU), () => U.sample(CIU, 4)],
+      ['Hora', hora, () => [`${String(h).padStart(2, '0')}:${String((m + 15) % 60).padStart(2, '0')}`, `${String(h + 1).padStart(2, '0')}:${String(m).padStart(2, '0')}`, `${String(h - 1).padStart(2, '0')}:${String((m + 30) % 60).padStart(2, '0')}`]],
+      ['Vehículo', `${U.pick(VEH)} ${U.pick(COL)}`, null],
+      ['Matrícula', mat(), null],
+      ['Edad', String(U.rnd(19, 64)), null],
+      ['Objeto', U.pick(OBJ), () => U.sample(OBJ, 4)],
+      ['Teléfono', `6${U.rnd(10, 99)} ${U.rnd(100, 999)} ${U.rnd(100, 999)}`, null],
+    ];
+    const n = [4, 6, 8][dif - 1];
+    const sel = U.sample(datos, n);
+    const [campo, val, alt] = U.pick(sel);
+    let wrong;
+    if (alt) wrong = alt();
+    else if (campo === 'Vehículo') { const [v, c] = val.split(' '); wrong = [`${v} ${U.pick(COL.filter((x) => x !== c))}`, `${U.pick(VEH.filter((x) => x !== v))} ${c}`, `${U.pick(VEH.filter((x) => x !== v))} ${U.pick(COL.filter((x) => x !== c))}`]; }
+    else if (campo === 'Matrícula' || campo === 'Teléfono') wrong = mutar(val, 3);
+    else if (campo === 'Edad') wrong = U.near(Number(val), { spread: 4 }).map(String);
+    const seg = [12, 18, 25][dif - 1];
+    const memo = `<p>Memoriza estos datos:</p><table class="pares">${sel.map(([c, v]) => `<tr><td class="num">${c}</td><td><b>${U.esc(v)}</b></td></tr>`).join('')}</table>`;
+    return { ...U.mkQ({
+      area: 'atencion', tipo: 'Memoria', html: true,
+      enunciado: `Según los datos que acabas de ver: <b>${campo.toLowerCase()}</b>?`.replace(': <b>', ', ¿cuál era el dato «<b>').replace('</b>?', '</b>»?'),
+      correct: val, wrong, explicacion: `El dato correcto era: ${campo} = ${val}. Truco: agrupa los datos y repítelos mentalmente.`, memo,
+    }), memoSeg: seg };
+  }
+
   GEN.atencion = {
     tipos: {
       comparar: { nombre: 'Comparar series', fn: comparar },
@@ -128,6 +250,10 @@
       localizar: { nombre: 'Localizar elemento', fn: localizar },
       diferencias: { nombre: 'Encontrar diferencias', fn: diferencias },
       clave: { nombre: 'Tabla de códigos', fn: clave },
+      codpal: { nombre: 'Código palabra-número', fn: codigoPalabra },
+      sumas: { nombre: 'Sumas contiguas', fn: sumas },
+      tachar: { nombre: 'Tachar números', fn: tachar },
+      memoria: { nombre: 'Memoria', fn: memoria },
     },
   };
 })();

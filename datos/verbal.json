@@ -1,269 +1,3995 @@
 {
-  "_ayuda": "Banco de preguntas verbales. Para añadir preguntas copia una línea y cambia el contenido. El último número es la dificultad (1 fácil, 2 media, 3 difícil). En sinónimos y antónimos: [palabra, correcta, incorrecta1, incorrecta2, incorrecta3, dificultad].",
-  "sinonimos": [
-    ["efímero", "pasajero", "eterno", "etéreo", "frágil", 2],
-    ["diligente", "cuidadoso", "perezoso", "inteligente", "dirigente", 1],
-    ["ecuánime", "imparcial", "unánime", "sereno", "variable", 3],
-    ["prolijo", "extenso", "breve", "prolífico", "pulcro", 3],
-    ["inocuo", "inofensivo", "nocivo", "inútil", "insípido", 2],
-    ["perspicaz", "sagaz", "torpe", "persistente", "visible", 2],
-    ["exiguo", "escaso", "abundante", "exigente", "estrecho", 2],
-    ["acérrimo", "tenaz", "agrio", "tibio", "acertado", 3],
-    ["menoscabo", "perjuicio", "beneficio", "descuido", "desprecio", 3],
-    ["obsoleto", "anticuado", "moderno", "obstinado", "absoluto", 1],
-    ["sucinto", "breve", "extenso", "sucio", "confuso", 2],
-    ["fehaciente", "fidedigno", "dudoso", "fervoroso", "aparente", 3],
-    ["recabar", "obtener", "recaer", "recalcar", "rechazar", 2],
-    ["subsanar", "corregir", "empeorar", "subrayar", "sustituir", 2],
-    ["dirimir", "resolver", "diluir", "dividir", "discutir", 3],
-    ["inherente", "consustancial", "ajeno", "heredero", "inerte", 3],
-    ["paliar", "mitigar", "agravar", "pelear", "aclarar", 2],
-    ["eximir", "liberar", "obligar", "exigir", "examinar", 2],
-    ["ímprobo", "agotador", "sencillo", "deshonesto", "improbable", 3],
-    ["notorio", "evidente", "oculto", "notable", "notarial", 1],
-    ["pertinaz", "obstinado", "pertinente", "flexible", "persuasivo", 3],
-    ["sosegado", "tranquilo", "inquieto", "sofocado", "sometido", 1],
-    ["ufano", "orgulloso", "humilde", "triste", "lejano", 2],
-    ["vetusto", "antiguo", "nuevo", "vestido", "robusto", 2],
-    ["acatar", "obedecer", "desobedecer", "atacar", "acabar", 1],
-    ["exhaustivo", "minucioso", "superficial", "agotado", "exagerado", 1],
-    ["idóneo", "adecuado", "inapropiado", "idéntico", "ideal", 1],
-    ["afable", "amable", "huraño", "fiable", "hablador", 1],
-    ["ostentar", "exhibir", "ocultar", "obtener", "intentar", 2],
-    ["dilatar", "prolongar", "abreviar", "delatar", "dilapidar", 2],
-    ["solvente", "capaz", "insolvente", "soluble", "solemne", 2],
-    ["cohibido", "retraído", "desenvuelto", "prohibido", "cohesionado", 2],
-    ["venal", "sobornable", "íntegro", "venoso", "venial", 3],
-    ["lacónico", "conciso", "locuaz", "lácteo", "melancólico", 3],
-    ["elucubrar", "cavilar", "afirmar", "elucidar", "lubricar", 3],
-    ["estipular", "acordar", "estimular", "estirar", "incumplir", 2],
-    ["dádiva", "regalo", "deuda", "duda", "castigo", 2],
-    ["preámbulo", "introducción", "epílogo", "paseo", "permiso", 1],
-    ["vehemente", "apasionado", "indiferente", "veloz", "vigente", 2],
-    ["acuciante", "apremiante", "irrelevante", "agudo", "acogedor", 2],
-    ["incólume", "ileso", "dañado", "inculto", "incómodo", 3],
-    ["dispendio", "derroche", "ahorro", "dispensa", "despacho", 3],
-    ["somero", "superficial", "profundo", "sombrío", "sumiso", 2],
-    ["fútil", "insignificante", "importante", "útil", "fértil", 2],
-    ["proclive", "propenso", "contrario", "proclamado", "procaz", 2]
+ "_ayuda": "Banco de preguntas verbales. Para añadir preguntas copia una línea y cambia el contenido. El último número es la dificultad (1 fácil, 2 media, 3 difícil). En sinónimos y antónimos: [palabra, correcta, incorrecta1, incorrecta2, incorrecta3, dificultad]. En ortografía: [palabra correcta, misma palabra mal escrita]. En analogías dobles: [A, B, C, D, opciones incorrectas…] para «A es a B como C es a D»; la pregunta oculta A y D.",
+ "sinonimos": [
+  [
+   "efímero",
+   "pasajero",
+   "eterno",
+   "etéreo",
+   "frágil",
+   2
   ],
-  "antonimos": [
-    ["escaso", "abundante", "exiguo", "corto", "pobre", 1],
-    ["generoso", "tacaño", "dadivoso", "amable", "rico", 1],
-    ["diáfano", "turbio", "claro", "limpio", "difuso", 2],
-    ["locuaz", "taciturno", "parlanchín", "loco", "elocuente", 2],
-    ["prolijo", "conciso", "extenso", "detallado", "limpio", 3],
-    ["efímero", "duradero", "breve", "fugaz", "débil", 1],
-    ["ensalzar", "denigrar", "alabar", "elevar", "endulzar", 2],
-    ["benévolo", "malévolo", "bondadoso", "voluntario", "valioso", 1],
-    ["sumiso", "rebelde", "obediente", "sumido", "dócil", 1],
-    ["perenne", "caduco", "perpetuo", "constante", "permanente", 2],
-    ["altruista", "egoísta", "solidario", "alto", "artista", 1],
-    ["exhaustivo", "superficial", "completo", "cansado", "minucioso", 2],
-    ["acrecentar", "menguar", "aumentar", "acercar", "crecer", 2],
-    ["ratificar", "revocar", "confirmar", "certificar", "aprobar", 3],
-    ["hostil", "amistoso", "agresivo", "hostelero", "contrario", 1],
-    ["sosiego", "desasosiego", "calma", "paz", "sueño", 1],
-    ["prolífico", "estéril", "fecundo", "prolijo", "creativo", 2],
-    ["ávido", "inapetente", "ansioso", "codicioso", "vivo", 3],
-    ["dilapidar", "ahorrar", "derrochar", "destruir", "apedrear", 2],
-    ["indolente", "diligente", "perezoso", "insensible", "doliente", 2],
-    ["ignoto", "conocido", "desconocido", "ignorante", "oculto", 3],
-    ["somero", "profundo", "superficial", "ligero", "sombrío", 2],
-    ["reacio", "dispuesto", "contrario", "reactivo", "remiso", 2],
-    ["preclaro", "oscuro", "ilustre", "precoz", "claro", 3],
-    ["lícito", "ilícito", "legal", "legítimo", "líquido", 1],
-    ["acuciante", "irrelevante", "urgente", "agudo", "apremiante", 2],
-    ["nítido", "borroso", "claro", "limpio", "neto", 1],
-    ["vigente", "derogado", "actual", "válido", "vigilante", 2],
-    ["inocuo", "nocivo", "inofensivo", "inútil", "inicuo", 2],
-    ["afable", "huraño", "amable", "cordial", "hablador", 2],
-    ["moroso", "puntual", "deudor", "lento", "amoroso", 2],
-    ["ecuánime", "parcial", "justo", "sereno", "unánime", 3],
-    ["dócil", "indómito", "manso", "sumiso", "débil", 2],
-    ["fausto", "infausto", "feliz", "lujo", "fasto", 3],
-    ["pródigo", "avaro", "derrochador", "generoso", "prodigioso", 3],
-    ["exiguo", "copioso", "escaso", "pequeño", "exigente", 2],
-    ["vituperar", "elogiar", "censurar", "insultar", "vibrar", 3],
-    ["inherente", "accidental", "propio", "intrínseco", "heredado", 3],
-    ["contiguo", "distante", "adyacente", "continuo", "cercano", 2],
-    ["tácito", "explícito", "implícito", "callado", "táctico", 2],
-    ["anuencia", "negativa", "permiso", "consentimiento", "afluencia", 3],
-    ["pertinente", "inoportuno", "oportuno", "adecuado", "pertinaz", 2],
-    ["sucinto", "extenso", "breve", "resumido", "sucio", 2],
-    ["neófito", "veterano", "novato", "aprendiz", "neutral", 3],
-    ["obsoleto", "moderno", "anticuado", "absoluto", "caduco", 1]
+  [
+   "diligente",
+   "cuidadoso",
+   "perezoso",
+   "inteligente",
+   "dirigente",
+   1
   ],
-  "analogias": [
-    ["Médico", "hospital", "Profesor", "colegio", "alumno", "pizarra", "libro", "Lugar donde trabaja", 1],
-    ["Pez", "agua", "Pájaro", "aire", "nido", "pluma", "árbol", "Medio por el que se desplaza", 1],
-    ["Libro", "páginas", "Bosque", "árboles", "hojas", "animales", "selva", "El todo y las partes que lo forman", 1],
-    ["Frío", "calor", "Oscuridad", "luz", "noche", "sombra", "negro", "Opuestos", 1],
-    ["Pintor", "pincel", "Escritor", "pluma", "libro", "novela", "papel", "Herramienta con la que trabaja", 1],
-    ["Semilla", "árbol", "Huevo", "ave", "nido", "gallina", "cáscara", "Origen y resultado", 2],
-    ["Termómetro", "temperatura", "Balanza", "peso", "kilo", "equilibrio", "báscula", "Instrumento y lo que mide", 1],
-    ["Contrato", "firmar", "Ley", "promulgar", "leer", "cumplir", "abogado", "Acción formal que le da validez", 3],
-    ["Hambre", "comer", "Sed", "beber", "agua", "sequía", "secar", "Necesidad y acción que la satisface", 1],
-    ["Capitán", "barco", "Director", "empresa", "jefe", "despacho", "trabajador", "Quien dirige y lo dirigido", 1],
-    ["Oveja", "rebaño", "Abeja", "enjambre", "colmena", "miel", "panal", "Individuo y grupo", 2],
-    ["Gota", "lluvia", "Copo", "nieve", "frío", "hielo", "invierno", "Unidad y fenómeno", 2],
-    ["Sinónimo", "igual", "Antónimo", "opuesto", "parecido", "palabra", "diccionario", "Significado de la relación", 2],
-    ["Kilómetro", "distancia", "Litro", "volumen", "agua", "botella", "peso", "Unidad y magnitud", 2],
-    ["Candidato", "entrevista", "Opositor", "examen", "plaza", "temario", "academia", "Persona y prueba de selección", 2],
-    ["Arquitecto", "plano", "Compositor", "partitura", "música", "piano", "orquesta", "Profesional y documento que crea", 2],
-    ["Ojo", "ver", "Oído", "oír", "oreja", "sonido", "sordo", "Órgano y función", 1],
-    ["Nómina", "salario", "Factura", "importe", "cliente", "tienda", "IVA", "Documento y cantidad que recoge", 3],
-    ["Enero", "invierno", "Julio", "verano", "agosto", "calor", "mes", "Mes y estación", 1],
-    ["Lápiz", "grafito", "Neumático", "caucho", "rueda", "coche", "aire", "Objeto y material del que está hecho", 2],
-    ["Despido", "empresa", "Dimisión", "trabajador", "carta", "cese", "jefe", "Quién toma la decisión", 3],
-    ["Prólogo", "libro", "Obertura", "ópera", "música", "teatro", "final", "Parte inicial de una obra", 3],
-    ["Miope", "gafas", "Cojo", "muleta", "pierna", "andar", "dolor", "Limitación y ayuda que la compensa", 2],
-    ["Ruido", "silencio", "Movimiento", "quietud", "velocidad", "acción", "baile", "Presencia y ausencia", 2],
-    ["Eslabón", "cadena", "Peldaño", "escalera", "subir", "piso", "barandilla", "Elemento que se repite y conjunto", 2],
-    ["Embajador", "país", "Abogado", "cliente", "juez", "juicio", "bufete", "Quien representa y representado", 3],
-    ["Agua", "sed", "Formación", "desconocimiento", "curso", "aula", "título", "Lo que remedia una carencia", 3],
-    ["Cuchillo", "cortar", "Escoba", "barrer", "suelo", "palo", "limpio", "Utensilio y función", 1],
-    ["Larva", "mariposa", "Renacuajo", "rana", "charca", "sapo", "pez", "Estado inicial y adulto", 2],
-    ["Plantilla", "empleados", "Claustro", "profesores", "colegio", "alumnos", "director", "Colectivo y sus miembros", 3],
-    ["Vacaciones", "descanso", "Formación", "aprendizaje", "curso", "profesor", "horario", "Actividad y finalidad", 2],
-    ["Sol", "día", "Luna", "noche", "estrella", "satélite", "cielo", "Astro asociado a cada momento", 1],
-    ["Escaso", "abundante", "Tímido", "extrovertido", "callado", "miedoso", "vergonzoso", "Antónimos", 2],
-    ["Prisa", "sosiego", "Bullicio", "calma", "ruido", "fiesta", "gente", "Antónimos", 2],
-    ["Mano", "guante", "Pie", "calcetín", "dedo", "pierna", "andar", "Parte del cuerpo y prenda que la cubre", 1]
+  [
+   "ecuánime",
+   "imparcial",
+   "unánime",
+   "sereno",
+   "variable",
+   3
   ],
-  "intrusas": [
-    [["manzana", "pera", "plátano"], "lechuga", "Las demás son frutas; la lechuga es una verdura.", 1],
-    [["tenedor", "cuchara", "cuchillo"], "plato", "Las demás son cubiertos.", 1],
-    [["nómina", "salario", "sueldo"], "contrato", "Las demás significan la retribución del trabajador.", 2],
-    [["violín", "guitarra", "arpa"], "flauta", "Las demás son instrumentos de cuerda; la flauta es de viento.", 1],
-    [["Madrid", "París", "Roma"], "Barcelona", "Las demás son capitales de país.", 1],
-    [["alegre", "contento", "feliz"], "aburrido", "Las demás expresan alegría.", 1],
-    [["correr", "saltar", "nadar"], "dormir", "Las demás son actividades físicas.", 1],
-    [["triángulo", "cuadrado", "pentágono"], "círculo", "Las demás son polígonos (tienen lados rectos).", 2],
-    [["Mercurio", "Venus", "Marte"], "Luna", "Las demás son planetas; la Luna es un satélite.", 1],
-    [["selección", "reclutamiento", "entrevista"], "auditoría", "Las demás forman parte del proceso de incorporación de personal.", 2],
-    [["leer", "escribir", "hablar"], "comer", "Las demás son formas de comunicación.", 1],
-    [["perspicaz", "sagaz", "astuto"], "ingenuo", "Las demás son sinónimos de listo o despierto.", 2],
-    [["roble", "pino", "encina"], "rosal", "Las demás son árboles; el rosal es un arbusto.", 2],
-    [["kilo", "gramo", "tonelada"], "litro", "Las demás son unidades de masa; el litro es de volumen.", 2],
-    [["abogado", "juez", "fiscal"], "médico", "Las demás son profesiones jurídicas.", 1],
-    [["lunes", "martes", "jueves"], "abril", "Las demás son días de la semana.", 1],
-    [["efímero", "fugaz", "breve"], "perenne", "Las demás significan de corta duración.", 2],
-    [["cobre", "hierro", "aluminio"], "madera", "Las demás son metales.", 1],
-    [["ballena", "delfín", "foca"], "tiburón", "Las demás son mamíferos; el tiburón es un pez.", 2],
-    [["sustantivo", "adjetivo", "verbo"], "sílaba", "Las demás son categorías gramaticales.", 3],
-    [["ratificar", "confirmar", "corroborar"], "rectificar", "Las demás significan reafirmar algo; rectificar es corregirlo.", 3],
-    [["despido", "dimisión", "jubilación"], "ascenso", "Las demás son formas de extinción de la relación laboral.", 3],
-    [["prolijo", "extenso", "detallado"], "escueto", "Las demás significan largo o minucioso.", 3],
-    [["Cervantes", "Lorca", "Machado"], "Velázquez", "Los demás son escritores; Velázquez es pintor.", 2],
-    [["húmedo", "mojado", "empapado"], "árido", "Las demás indican presencia de agua.", 2],
-    [["sueldo", "paga extra", "dietas"], "IRPF", "Las demás son cantidades que cobra el trabajador; el IRPF es una retención.", 3],
-    [["inocuo", "inofensivo", "benigno"], "nocivo", "Las demás significan que no hace daño.", 3],
-    [["octubre", "noviembre", "diciembre"], "marzo", "Las demás son meses del último trimestre.", 2],
-    [["hexágono", "cubo", "pirámide"], "esfera", "Las demás tienen caras o lados planos.", 3],
-    [["anuencia", "consentimiento", "beneplácito"], "veto", "Las demás significan permiso o aprobación.", 3]
+  [
+   "prolijo",
+   "extenso",
+   "breve",
+   "prolífico",
+   "pulcro",
+   3
   ],
-  "series": [
-    [["enero", "marzo", "mayo"], "julio", ["junio", "agosto", "abril"], "Meses saltando uno.", 1],
-    [["lunes", "miércoles", "viernes"], "domingo", ["sábado", "jueves", "martes"], "Días de la semana saltando uno.", 1],
-    [["uno", "tres", "cinco"], "siete", ["seis", "ocho", "nueve"], "Números impares.", 1],
-    [["primavera", "verano", "otoño"], "invierno", ["diciembre", "frío", "estación"], "Estaciones en orden.", 1],
-    [["segundo", "minuto", "hora"], "día", ["semana", "reloj", "tiempo"], "Unidades de tiempo de menor a mayor, sin saltar ninguna.", 2],
-    [["milímetro", "centímetro", "decímetro"], "metro", ["kilómetro", "decámetro", "regla"], "Unidades de longitud consecutivas.", 2],
-    [["semilla", "brote", "planta"], "flor", ["raíz", "tierra", "agua"], "Fases del crecimiento de una planta.", 2],
-    [["infancia", "adolescencia", "juventud"], "madurez", ["vejez", "niñez", "edad"], "Etapas de la vida en orden.", 2],
-    [["solicitud", "entrevista", "contratación"], "incorporación", ["despido", "nómina", "currículum"], "Fases del proceso de selección.", 2],
-    [["do", "re", "mi"], "fa", ["sol", "la", "si"], "Notas musicales en orden.", 1],
-    [["dos", "cuatro", "ocho"], "dieciséis", ["diez", "doce", "treinta y dos"], "Cada número es el doble del anterior.", 2],
-    [["A", "D", "G"], "J", ["H", "K", "I"], "Letras saltando dos.", 2],
-    [["diciembre", "octubre", "agosto"], "junio", ["julio", "mayo", "septiembre"], "Meses hacia atrás saltando uno.", 3],
-    [["domingo", "jueves", "lunes"], "viernes", ["martes", "sábado", "miércoles"], "Días avanzando cuatro cada vez.", 3],
-    [["siglo", "década", "lustro"], "año", ["mes", "milenio", "bienio"], "Periodos de tiempo de mayor a menor (100, 10, 5, 1 años).", 3]
+  [
+   "inocuo",
+   "inofensivo",
+   "nocivo",
+   "inútil",
+   "insípido",
+   2
   ],
-  "textos": [
-    {
-      "texto": "La evaluación del desempeño es un proceso sistemático mediante el cual una organización valora el rendimiento de sus empleados en relación con unos objetivos previamente definidos. Bien diseñada, permite detectar necesidades de formación, orientar planes de carrera y fundamentar decisiones retributivas. Sin embargo, cuando se limita a una entrevista anual sin seguimiento, suele percibirse como un trámite burocrático y pierde gran parte de su utilidad.",
-      "preguntas": [
-        ["Según el texto, la evaluación del desempeño valora el rendimiento en relación con:", "Unos objetivos definidos previamente", "La opinión de los compañeros", "Los resultados de la competencia", "El salario del empleado", "El texto dice: «en relación con unos objetivos previamente definidos»."],
-        ["¿Qué riesgo menciona el texto?", "Que se perciba como un trámite si no hay seguimiento", "Que aumenten los costes de formación", "Que los empleados abandonen la empresa", "Que se reduzcan los salarios", "Si se limita a una entrevista anual sin seguimiento, se percibe como un trámite."],
-        ["¿Cuál de estas utilidades NO aparece en el texto?", "Reducir la plantilla", "Detectar necesidades de formación", "Orientar planes de carrera", "Fundamentar decisiones retributivas", "El texto no menciona reducir la plantilla."]
-      ]
-    },
-    {
-      "texto": "El teletrabajo se extendió de forma masiva en pocos meses. Muchas empresas descubrieron que la productividad no caía, e incluso aumentaba en algunas tareas. No obstante, también aparecieron dificultades: la desconexión digital, el aislamiento de algunos trabajadores y la dificultad de integrar a las nuevas incorporaciones. Por ello, numerosas organizaciones han optado por modelos híbridos que combinan días presenciales y en remoto.",
-      "preguntas": [
-        ["Según el texto, ¿qué ocurrió con la productividad?", "No cayó y en algunas tareas aumentó", "Cayó en todas las tareas", "Aumentó en todas las empresas", "No se pudo medir", "«La productividad no caía, e incluso aumentaba en algunas tareas»."],
-        ["¿Por qué muchas organizaciones adoptan modelos híbridos?", "Para compensar las dificultades del teletrabajo", "Porque es obligatorio por ley", "Porque la productividad bajó", "Para reducir salarios", "El «Por ello» conecta los modelos híbridos con las dificultades citadas."],
-        ["¿Qué dificultad se menciona respecto a los nuevos empleados?", "Integrarlos en la empresa", "Pagarles la nómina", "Formarlos en informática", "Encontrar candidatos", "Se menciona «la dificultad de integrar a las nuevas incorporaciones»."]
-      ]
-    },
-    {
-      "texto": "La motivación laboral no depende únicamente del salario. Diversos estudios muestran que, una vez cubiertas las necesidades económicas básicas, factores como la autonomía, el reconocimiento y la posibilidad de desarrollo profesional influyen más en el compromiso de las personas. Un aumento de sueldo puede elevar la satisfacción a corto plazo, pero su efecto tiende a diluirse con el tiempo.",
-      "preguntas": [
-        ["¿Cuál es la idea principal del texto?", "La motivación depende de más factores que el salario", "El salario es lo único que motiva", "Los estudios sobre motivación no son fiables", "La autonomía reduce el compromiso", "El texto empieza: «La motivación laboral no depende únicamente del salario»."],
-        ["Según el texto, el efecto de una subida de sueldo:", "Tiende a diluirse con el tiempo", "Dura siempre", "Es negativo", "Aumenta con los años", "«Su efecto tiende a diluirse con el tiempo»."],
-        ["¿Cuándo pasan a influir más la autonomía y el reconocimiento?", "Una vez cubiertas las necesidades económicas básicas", "Antes de cobrar el primer sueldo", "Solo en empresas grandes", "Cuando se reduce el salario", "Así lo indica la segunda frase del texto."]
-      ]
-    },
-    {
-      "texto": "Antes de publicar una oferta de empleo, conviene realizar un análisis del puesto. Este análisis recoge las funciones, responsabilidades, condiciones de trabajo y competencias necesarias. A partir de él se elabora el perfil del candidato ideal, que servirá de referencia durante todo el proceso de selección. Omitir este paso suele provocar procesos más largos y contrataciones poco adecuadas.",
-      "preguntas": [
-        ["¿Qué se elabora a partir del análisis del puesto?", "El perfil del candidato ideal", "La nómina del puesto", "El contrato de trabajo", "El plan de vacaciones", "«A partir de él se elabora el perfil del candidato ideal»."],
-        ["Según el texto, omitir el análisis del puesto suele provocar:", "Procesos más largos y contrataciones poco adecuadas", "Más candidatos", "Salarios más altos", "Menos entrevistas", "Así lo dice la última frase."],
-        ["¿En qué momento debe hacerse el análisis del puesto?", "Antes de publicar la oferta", "Después de contratar", "Durante la entrevista", "Al final del periodo de prueba", "«Antes de publicar una oferta de empleo, conviene realizar un análisis del puesto»."]
-      ]
-    },
-    {
-      "texto": "El absentismo laboral es la ausencia del trabajador de su puesto durante el horario establecido. Puede ser justificado, como en el caso de una baja médica, o injustificado. Sus causas son variadas: problemas de salud, mal clima laboral o falta de motivación. Las empresas que analizan los datos de absentismo y actúan sobre sus causas suelen reducirlo más que aquellas que solo aplican sanciones.",
-      "preguntas": [
-        ["Según el texto, una baja médica es un ejemplo de absentismo:", "Justificado", "Injustificado", "Sancionable", "Voluntario", "El texto pone la baja médica como ejemplo de absentismo justificado."],
-        ["¿Qué empresas reducen más el absentismo, según el texto?", "Las que analizan los datos y actúan sobre las causas", "Las que solo sancionan", "Las que suben los salarios", "Las más grandes", "Lo afirma la última frase."],
-        ["¿Cuál de estas causas NO se menciona?", "La distancia al trabajo", "Problemas de salud", "Mal clima laboral", "Falta de motivación", "La distancia al trabajo no aparece en el texto."]
-      ]
-    },
-    {
-      "texto": "Las entrevistas por competencias parten de una idea sencilla: la mejor forma de predecir el comportamiento futuro es conocer el comportamiento pasado en situaciones similares. Por eso el entrevistador no pregunta qué haría el candidato, sino qué hizo en una situación concreta, cómo actuó y qué resultado obtuvo. Las respuestas vagas o hipotéticas aportan poca información.",
-      "preguntas": [
-        ["¿En qué idea se basan las entrevistas por competencias?", "El comportamiento pasado predice el futuro", "Las respuestas hipotéticas son las más útiles", "El currículum es suficiente", "La primera impresión es la que cuenta", "Lo dice la primera frase del texto."],
-        ["¿Qué tipo de pregunta encaja con este método?", "Cuénteme una ocasión en la que resolvió un conflicto", "¿Qué haría si tuviera un conflicto?", "¿Cuál es su color favorito?", "¿Dónde se ve dentro de diez años?", "Se pregunta por lo que hizo en una situación concreta."],
-        ["Según el texto, las respuestas vagas o hipotéticas:", "Aportan poca información", "Son las mejores", "Están prohibidas", "Demuestran creatividad", "Así lo indica la última frase."]
-      ]
-    },
-    {
-      "texto": "El plan de acogida facilita la integración de los nuevos empleados. Suele incluir una presentación de la organización, de sus normas y del equipo, así como la asignación de un compañero de referencia durante las primeras semanas. Las organizaciones que lo aplican registran menos abandonos durante el periodo de prueba y una adaptación más rápida al puesto.",
-      "preguntas": [
-        ["¿Cuál es la finalidad del plan de acogida?", "Facilitar la integración de los nuevos empleados", "Seleccionar candidatos", "Calcular las nóminas", "Evaluar el desempeño anual", "Es lo que dice la primera frase."],
-        ["Según el texto, ¿qué efecto tiene aplicar un plan de acogida?", "Menos abandonos durante el periodo de prueba", "Más horas extra", "Salarios más bajos", "Más bajas médicas", "Lo indica la última frase."],
-        ["¿Qué figura se asigna al nuevo empleado?", "Un compañero de referencia", "Un abogado", "Un evaluador externo", "Un representante sindical", "«La asignación de un compañero de referencia»."]
-      ]
-    },
-    {
-      "texto": "La formación continua permite a los trabajadores actualizar sus conocimientos ante los cambios tecnológicos y organizativos. Para que sea eficaz, debe partir de un diagnóstico de necesidades y evaluarse después de su realización, no solo en cuanto a la satisfacción de los asistentes, sino también en cuanto a su aplicación en el puesto de trabajo.",
-      "preguntas": [
-        ["Según el texto, ¿de qué debe partir la formación para ser eficaz?", "De un diagnóstico de necesidades", "De la satisfacción de los asistentes", "Del presupuesto disponible", "De la opinión del director", "«Debe partir de un diagnóstico de necesidades»."],
-        ["Además de la satisfacción, ¿qué aspecto debe evaluarse?", "Su aplicación en el puesto de trabajo", "El precio del curso", "La duración del curso", "El número de asistentes", "El texto pide evaluar también la aplicación en el puesto."]
-      ]
-    }
+  [
+   "perspicaz",
+   "sagaz",
+   "torpe",
+   "persistente",
+   "visible",
+   2
   ],
-  "frases": [
-    ["El departamento de recursos humanos publicó ayer la oferta de empleo", 1],
-    ["Los candidatos deberán presentar su currículum antes del viernes", 1],
-    ["La entrevista personal se realizará la próxima semana en la sede central", 2],
-    ["Una buena comunicación interna mejora el clima laboral de la empresa", 2],
-    ["El nuevo plan de formación incluye cursos de idiomas y de informática", 2],
-    ["Todos los trabajadores tienen derecho a disfrutar de sus vacaciones anuales", 1],
-    ["La evaluación del desempeño permite detectar necesidades de formación", 2],
-    ["El equipo terminó el proyecto antes de la fecha prevista", 1],
-    ["Para aprobar el examen es necesario practicar todos los días con constancia", 2],
-    ["La empresa ha decidido ampliar su plantilla durante el próximo año", 2],
-    ["Las nóminas se abonarán el último día hábil de cada mes", 2],
-    ["El periodo de prueba de este contrato tiene una duración de seis meses", 3],
-    ["La motivación de los empleados depende de muchos factores además del salario", 3],
-    ["El responsable de selección revisará las candidaturas recibidas esta tarde", 3],
-    ["Una correcta planificación evita retrasos innecesarios en los proyectos", 2],
-    ["Mi hermana prepara las oposiciones con mucha ilusión y esfuerzo", 1],
-    ["La biblioteca municipal amplía su horario durante la época de exámenes", 2],
-    ["El tren con destino a Sevilla saldrá con diez minutos de retraso", 1],
-    ["Los resultados del proceso selectivo se publicarán en la página web oficial", 3]
+  [
+   "exiguo",
+   "escaso",
+   "abundante",
+   "exigente",
+   "estrecho",
+   2
+  ],
+  [
+   "acérrimo",
+   "tenaz",
+   "agrio",
+   "tibio",
+   "acertado",
+   3
+  ],
+  [
+   "menoscabo",
+   "perjuicio",
+   "beneficio",
+   "descuido",
+   "desprecio",
+   3
+  ],
+  [
+   "obsoleto",
+   "anticuado",
+   "moderno",
+   "obstinado",
+   "absoluto",
+   1
+  ],
+  [
+   "sucinto",
+   "breve",
+   "extenso",
+   "sucio",
+   "confuso",
+   2
+  ],
+  [
+   "fehaciente",
+   "fidedigno",
+   "dudoso",
+   "fervoroso",
+   "aparente",
+   3
+  ],
+  [
+   "recabar",
+   "obtener",
+   "recaer",
+   "recalcar",
+   "rechazar",
+   2
+  ],
+  [
+   "subsanar",
+   "corregir",
+   "empeorar",
+   "subrayar",
+   "sustituir",
+   2
+  ],
+  [
+   "dirimir",
+   "resolver",
+   "diluir",
+   "dividir",
+   "discutir",
+   3
+  ],
+  [
+   "inherente",
+   "consustancial",
+   "ajeno",
+   "heredero",
+   "inerte",
+   3
+  ],
+  [
+   "paliar",
+   "mitigar",
+   "agravar",
+   "pelear",
+   "aclarar",
+   2
+  ],
+  [
+   "eximir",
+   "liberar",
+   "obligar",
+   "exigir",
+   "examinar",
+   2
+  ],
+  [
+   "ímprobo",
+   "agotador",
+   "sencillo",
+   "deshonesto",
+   "improbable",
+   3
+  ],
+  [
+   "notorio",
+   "evidente",
+   "oculto",
+   "notable",
+   "notarial",
+   1
+  ],
+  [
+   "pertinaz",
+   "obstinado",
+   "pertinente",
+   "flexible",
+   "persuasivo",
+   3
+  ],
+  [
+   "sosegado",
+   "tranquilo",
+   "inquieto",
+   "sofocado",
+   "sometido",
+   1
+  ],
+  [
+   "ufano",
+   "orgulloso",
+   "humilde",
+   "triste",
+   "lejano",
+   2
+  ],
+  [
+   "vetusto",
+   "antiguo",
+   "nuevo",
+   "vestido",
+   "robusto",
+   2
+  ],
+  [
+   "acatar",
+   "obedecer",
+   "desobedecer",
+   "atacar",
+   "acabar",
+   1
+  ],
+  [
+   "exhaustivo",
+   "minucioso",
+   "superficial",
+   "agotado",
+   "exagerado",
+   1
+  ],
+  [
+   "idóneo",
+   "adecuado",
+   "inapropiado",
+   "idéntico",
+   "ideal",
+   1
+  ],
+  [
+   "afable",
+   "amable",
+   "huraño",
+   "fiable",
+   "hablador",
+   1
+  ],
+  [
+   "ostentar",
+   "exhibir",
+   "ocultar",
+   "obtener",
+   "intentar",
+   2
+  ],
+  [
+   "dilatar",
+   "prolongar",
+   "abreviar",
+   "delatar",
+   "dilapidar",
+   2
+  ],
+  [
+   "solvente",
+   "capaz",
+   "insolvente",
+   "soluble",
+   "solemne",
+   2
+  ],
+  [
+   "cohibido",
+   "retraído",
+   "desenvuelto",
+   "prohibido",
+   "cohesionado",
+   2
+  ],
+  [
+   "venal",
+   "sobornable",
+   "íntegro",
+   "venoso",
+   "venial",
+   3
+  ],
+  [
+   "lacónico",
+   "conciso",
+   "locuaz",
+   "lácteo",
+   "melancólico",
+   3
+  ],
+  [
+   "elucubrar",
+   "cavilar",
+   "afirmar",
+   "elucidar",
+   "lubricar",
+   3
+  ],
+  [
+   "estipular",
+   "acordar",
+   "estimular",
+   "estirar",
+   "incumplir",
+   2
+  ],
+  [
+   "dádiva",
+   "regalo",
+   "deuda",
+   "duda",
+   "castigo",
+   2
+  ],
+  [
+   "preámbulo",
+   "introducción",
+   "epílogo",
+   "paseo",
+   "permiso",
+   1
+  ],
+  [
+   "vehemente",
+   "apasionado",
+   "indiferente",
+   "veloz",
+   "vigente",
+   2
+  ],
+  [
+   "acuciante",
+   "apremiante",
+   "irrelevante",
+   "agudo",
+   "acogedor",
+   2
+  ],
+  [
+   "incólume",
+   "ileso",
+   "dañado",
+   "inculto",
+   "incómodo",
+   3
+  ],
+  [
+   "dispendio",
+   "derroche",
+   "ahorro",
+   "dispensa",
+   "despacho",
+   3
+  ],
+  [
+   "somero",
+   "superficial",
+   "profundo",
+   "sombrío",
+   "sumiso",
+   2
+  ],
+  [
+   "fútil",
+   "insignificante",
+   "importante",
+   "útil",
+   "fértil",
+   2
+  ],
+  [
+   "proclive",
+   "propenso",
+   "contrario",
+   "proclamado",
+   "procaz",
+   2
+  ],
+  [
+   "antipatía",
+   "aversión",
+   "simpatía",
+   "apatía",
+   "antigüedad",
+   1
+  ],
+  [
+   "enojar",
+   "irritar",
+   "calmar",
+   "enajenar",
+   "enjuagar",
+   1
+  ],
+  [
+   "embriagado",
+   "ebrio",
+   "sobrio",
+   "embragado",
+   "abrigado",
+   1
+  ],
+  [
+   "chismoso",
+   "cotilla",
+   "discreto",
+   "chistoso",
+   "quisquilloso",
+   1
+  ],
+  [
+   "desdichado",
+   "infeliz",
+   "dichoso",
+   "desdeñoso",
+   "descuidado",
+   1
+  ],
+  [
+   "exceso",
+   "demasía",
+   "carencia",
+   "acceso",
+   "éxito",
+   1
+  ],
+  [
+   "asombro",
+   "sorpresa",
+   "indiferencia",
+   "sombra",
+   "sosiego",
+   1
+  ],
+  [
+   "insólito",
+   "inusual",
+   "habitual",
+   "insolente",
+   "insulso",
+   2
+  ],
+  [
+   "parsimonia",
+   "lentitud",
+   "prisa",
+   "parcialidad",
+   "simpatía",
+   2
+  ],
+  [
+   "vehículo",
+   "medio de transporte",
+   "vehemencia",
+   "camino",
+   "carretera",
+   1
+  ],
+  [
+   "pulcro",
+   "aseado",
+   "sucio",
+   "pulido",
+   "pueril",
+   1
+  ],
+  [
+   "apacible",
+   "tranquilo",
+   "irascible",
+   "aplicable",
+   "apetecible",
+   1
+  ],
+  [
+   "fortuito",
+   "casual",
+   "previsto",
+   "gratuito",
+   "fortalecido",
+   2
+  ],
+  [
+   "lúgubre",
+   "sombrío",
+   "alegre",
+   "lúcido",
+   "lujoso",
+   2
+  ],
+  [
+   "mesura",
+   "moderación",
+   "exceso",
+   "medida de longitud",
+   "mezcla",
+   2
+  ],
+  [
+   "tenaz",
+   "perseverante",
+   "inconstante",
+   "tenue",
+   "tieso",
+   1
+  ],
+  [
+   "reticente",
+   "reacio",
+   "dispuesto",
+   "reiterativo",
+   "retentivo",
+   2
+  ],
+  [
+   "sagaz",
+   "astuto",
+   "ingenuo",
+   "salaz",
+   "sazonado",
+   1
+  ],
+  [
+   "ínfimo",
+   "mínimo",
+   "enorme",
+   "íntimo",
+   "infame",
+   2
+  ],
+  [
+   "nimio",
+   "insignificante",
+   "importante",
+   "nítido",
+   "mimado",
+   2
+  ],
+  [
+   "ostensible",
+   "manifiesto",
+   "oculto",
+   "ostentoso",
+   "extensible",
+   3
+  ],
+  [
+   "prístino",
+   "original",
+   "alterado",
+   "pristino",
+   "previo",
+   3
+  ],
+  [
+   "probo",
+   "honrado",
+   "corrupto",
+   "probable",
+   "pobre",
+   3
+  ],
+  [
+   "denuedo",
+   "valor",
+   "cobardía",
+   "denuncia",
+   "desnudez",
+   3
+  ],
+  [
+   "avezado",
+   "experto",
+   "novato",
+   "avisado",
+   "aviesado",
+   2
+  ],
+  [
+   "abyecto",
+   "despreciable",
+   "noble",
+   "abierto",
+   "objeto",
+   3
+  ],
+  [
+   "baladí",
+   "trivial",
+   "importante",
+   "balada",
+   "valiente",
+   3
+  ],
+  [
+   "cáustico",
+   "mordaz",
+   "amable",
+   "caótico",
+   "casto",
+   3
+  ],
+  [
+   "diatriba",
+   "crítica violenta",
+   "elogio",
+   "diagrama",
+   "tribu",
+   3
+  ],
+  [
+   "lisonja",
+   "adulación",
+   "insulto",
+   "lozanía",
+   "lima",
+   2
+  ],
+  [
+   "mendaz",
+   "mentiroso",
+   "sincero",
+   "mendigo",
+   "menudo",
+   3
+  ],
+  [
+   "óbice",
+   "obstáculo",
+   "facilidad",
+   "óbolo",
+   "objeción",
+   3
+  ],
+  [
+   "pusilánime",
+   "cobarde",
+   "valiente",
+   "pulcro",
+   "unánime",
+   3
+  ],
+  [
+   "rudimentario",
+   "elemental",
+   "complejo",
+   "rutinario",
+   "rudo",
+   2
+  ],
+  [
+   "soslayar",
+   "eludir",
+   "afrontar",
+   "sosegar",
+   "solapar",
+   2
+  ],
+  [
+   "tribulación",
+   "pena",
+   "alegría",
+   "tributación",
+   "tribuna",
+   2
+  ],
+  [
+   "vilipendiar",
+   "despreciar",
+   "alabar",
+   "vigilar",
+   "dilapidar",
+   3
+  ],
+  [
+   "zozobra",
+   "inquietud",
+   "calma",
+   "sobra",
+   "zorro",
+   2
+  ],
+  [
+   "acicate",
+   "estímulo",
+   "freno",
+   "acicalado",
+   "ácido",
+   2
+  ],
+  [
+   "benevolencia",
+   "bondad",
+   "malicia",
+   "beneficencia",
+   "bienestar",
+   1
   ]
+ ],
+ "antonimos": [
+  [
+   "escaso",
+   "abundante",
+   "exiguo",
+   "corto",
+   "pobre",
+   1
+  ],
+  [
+   "generoso",
+   "tacaño",
+   "dadivoso",
+   "amable",
+   "rico",
+   1
+  ],
+  [
+   "diáfano",
+   "turbio",
+   "claro",
+   "limpio",
+   "difuso",
+   2
+  ],
+  [
+   "locuaz",
+   "taciturno",
+   "parlanchín",
+   "loco",
+   "elocuente",
+   2
+  ],
+  [
+   "prolijo",
+   "conciso",
+   "extenso",
+   "detallado",
+   "limpio",
+   3
+  ],
+  [
+   "efímero",
+   "duradero",
+   "breve",
+   "fugaz",
+   "débil",
+   1
+  ],
+  [
+   "ensalzar",
+   "denigrar",
+   "alabar",
+   "elevar",
+   "endulzar",
+   2
+  ],
+  [
+   "benévolo",
+   "malévolo",
+   "bondadoso",
+   "voluntario",
+   "valioso",
+   1
+  ],
+  [
+   "sumiso",
+   "rebelde",
+   "obediente",
+   "sumido",
+   "dócil",
+   1
+  ],
+  [
+   "perenne",
+   "caduco",
+   "perpetuo",
+   "constante",
+   "permanente",
+   2
+  ],
+  [
+   "altruista",
+   "egoísta",
+   "solidario",
+   "alto",
+   "artista",
+   1
+  ],
+  [
+   "exhaustivo",
+   "superficial",
+   "completo",
+   "cansado",
+   "minucioso",
+   2
+  ],
+  [
+   "acrecentar",
+   "menguar",
+   "aumentar",
+   "acercar",
+   "crecer",
+   2
+  ],
+  [
+   "ratificar",
+   "revocar",
+   "confirmar",
+   "certificar",
+   "aprobar",
+   3
+  ],
+  [
+   "hostil",
+   "amistoso",
+   "agresivo",
+   "hostelero",
+   "contrario",
+   1
+  ],
+  [
+   "sosiego",
+   "desasosiego",
+   "calma",
+   "paz",
+   "sueño",
+   1
+  ],
+  [
+   "prolífico",
+   "estéril",
+   "fecundo",
+   "prolijo",
+   "creativo",
+   2
+  ],
+  [
+   "ávido",
+   "inapetente",
+   "ansioso",
+   "codicioso",
+   "vivo",
+   3
+  ],
+  [
+   "dilapidar",
+   "ahorrar",
+   "derrochar",
+   "destruir",
+   "apedrear",
+   2
+  ],
+  [
+   "indolente",
+   "diligente",
+   "perezoso",
+   "insensible",
+   "doliente",
+   2
+  ],
+  [
+   "ignoto",
+   "conocido",
+   "desconocido",
+   "ignorante",
+   "oculto",
+   3
+  ],
+  [
+   "somero",
+   "profundo",
+   "superficial",
+   "ligero",
+   "sombrío",
+   2
+  ],
+  [
+   "reacio",
+   "dispuesto",
+   "contrario",
+   "reactivo",
+   "remiso",
+   2
+  ],
+  [
+   "preclaro",
+   "oscuro",
+   "ilustre",
+   "precoz",
+   "claro",
+   3
+  ],
+  [
+   "lícito",
+   "ilícito",
+   "legal",
+   "legítimo",
+   "líquido",
+   1
+  ],
+  [
+   "acuciante",
+   "irrelevante",
+   "urgente",
+   "agudo",
+   "apremiante",
+   2
+  ],
+  [
+   "nítido",
+   "borroso",
+   "claro",
+   "limpio",
+   "neto",
+   1
+  ],
+  [
+   "vigente",
+   "derogado",
+   "actual",
+   "válido",
+   "vigilante",
+   2
+  ],
+  [
+   "inocuo",
+   "nocivo",
+   "inofensivo",
+   "inútil",
+   "inicuo",
+   2
+  ],
+  [
+   "afable",
+   "huraño",
+   "amable",
+   "cordial",
+   "hablador",
+   2
+  ],
+  [
+   "moroso",
+   "puntual",
+   "deudor",
+   "lento",
+   "amoroso",
+   2
+  ],
+  [
+   "ecuánime",
+   "parcial",
+   "justo",
+   "sereno",
+   "unánime",
+   3
+  ],
+  [
+   "dócil",
+   "indómito",
+   "manso",
+   "sumiso",
+   "débil",
+   2
+  ],
+  [
+   "fausto",
+   "infausto",
+   "feliz",
+   "lujo",
+   "fasto",
+   3
+  ],
+  [
+   "pródigo",
+   "avaro",
+   "derrochador",
+   "generoso",
+   "prodigioso",
+   3
+  ],
+  [
+   "exiguo",
+   "copioso",
+   "escaso",
+   "pequeño",
+   "exigente",
+   2
+  ],
+  [
+   "vituperar",
+   "elogiar",
+   "censurar",
+   "insultar",
+   "vibrar",
+   3
+  ],
+  [
+   "inherente",
+   "accidental",
+   "propio",
+   "intrínseco",
+   "heredado",
+   3
+  ],
+  [
+   "contiguo",
+   "distante",
+   "adyacente",
+   "continuo",
+   "cercano",
+   2
+  ],
+  [
+   "tácito",
+   "explícito",
+   "implícito",
+   "callado",
+   "táctico",
+   2
+  ],
+  [
+   "anuencia",
+   "negativa",
+   "permiso",
+   "consentimiento",
+   "afluencia",
+   3
+  ],
+  [
+   "pertinente",
+   "inoportuno",
+   "oportuno",
+   "adecuado",
+   "pertinaz",
+   2
+  ],
+  [
+   "sucinto",
+   "extenso",
+   "breve",
+   "resumido",
+   "sucio",
+   2
+  ],
+  [
+   "neófito",
+   "veterano",
+   "novato",
+   "aprendiz",
+   "neutral",
+   3
+  ],
+  [
+   "obsoleto",
+   "moderno",
+   "anticuado",
+   "absoluto",
+   "caduco",
+   1
+  ],
+  [
+   "alegre",
+   "triste",
+   "contento",
+   "feliz",
+   "jovial",
+   1
+  ],
+  [
+   "ascender",
+   "descender",
+   "subir",
+   "escalar",
+   "acceder",
+   1
+  ],
+  [
+   "abundancia",
+   "escasez",
+   "riqueza",
+   "exceso",
+   "plenitud",
+   1
+  ],
+  [
+   "audaz",
+   "cobarde",
+   "valiente",
+   "atrevido",
+   "audible",
+   1
+  ],
+  [
+   "cóncavo",
+   "convexo",
+   "hueco",
+   "curvo",
+   "cónico",
+   2
+  ],
+  [
+   "diestro",
+   "torpe",
+   "hábil",
+   "derecho",
+   "ducho",
+   1
+  ],
+  [
+   "efusivo",
+   "frío",
+   "afectuoso",
+   "expresivo",
+   "eufórico",
+   2
+  ],
+  [
+   "fértil",
+   "yermo",
+   "fecundo",
+   "feraz",
+   "férreo",
+   2
+  ],
+  [
+   "gélido",
+   "tórrido",
+   "helado",
+   "frío",
+   "gélico",
+   2
+  ],
+  [
+   "honesto",
+   "deshonesto",
+   "íntegro",
+   "honrado",
+   "modesto",
+   1
+  ],
+  [
+   "impulsivo",
+   "reflexivo",
+   "impetuoso",
+   "alocado",
+   "compulsivo",
+   2
+  ],
+  [
+   "júbilo",
+   "pesar",
+   "alegría",
+   "regocijo",
+   "jubilación",
+   2
+  ],
+  [
+   "laborioso",
+   "holgazán",
+   "trabajador",
+   "diligente",
+   "laboral",
+   1
+  ],
+  [
+   "mezquino",
+   "generoso",
+   "tacaño",
+   "ruin",
+   "mesquite",
+   2
+  ],
+  [
+   "nocturno",
+   "diurno",
+   "nocivo",
+   "oscuro",
+   "noctámbulo",
+   1
+  ],
+  [
+   "opulento",
+   "pobre",
+   "rico",
+   "acaudalado",
+   "opuesto",
+   1
+  ],
+  [
+   "prudente",
+   "imprudente",
+   "sensato",
+   "cauto",
+   "prudencial",
+   1
+  ],
+  [
+   "quebradizo",
+   "resistente",
+   "frágil",
+   "quebrado",
+   "débil",
+   2
+  ],
+  [
+   "recio",
+   "débil",
+   "fuerte",
+   "robusto",
+   "recto",
+   2
+  ],
+  [
+   "sobrio",
+   "ebrio",
+   "sereno",
+   "moderado",
+   "sombrío",
+   2
+  ],
+  [
+   "tenue",
+   "intenso",
+   "débil",
+   "suave",
+   "tenaz",
+   2
+  ],
+  [
+   "útil",
+   "inútil",
+   "provechoso",
+   "práctico",
+   "utópico",
+   1
+  ],
+  [
+   "vasto",
+   "reducido",
+   "amplio",
+   "extenso",
+   "basto",
+   2
+  ],
+  [
+   "zafio",
+   "refinado",
+   "tosco",
+   "grosero",
+   "zafiro",
+   3
+  ],
+  [
+   "anverso",
+   "reverso",
+   "cara",
+   "adverso",
+   "inverso",
+   2
+  ],
+  [
+   "apogeo",
+   "decadencia",
+   "auge",
+   "cumbre",
+   "apoyo",
+   2
+  ],
+  [
+   "benigno",
+   "maligno",
+   "bondadoso",
+   "leve",
+   "bendito",
+   1
+  ],
+  [
+   "cénit",
+   "nadir",
+   "cumbre",
+   "auge",
+   "célula",
+   3
+  ],
+  [
+   "dilatar",
+   "contraer",
+   "ampliar",
+   "demorar",
+   "delatar",
+   2
+  ],
+  [
+   "exótico",
+   "autóctono",
+   "extraño",
+   "extranjero",
+   "erótico",
+   2
+  ],
+  [
+   "fraternal",
+   "hostil",
+   "amistoso",
+   "fraterno",
+   "frontal",
+   2
+  ],
+  [
+   "hermético",
+   "abierto",
+   "cerrado",
+   "estanco",
+   "herético",
+   2
+  ],
+  [
+   "inédito",
+   "publicado",
+   "nuevo",
+   "desconocido",
+   "inerte",
+   2
+  ],
+  [
+   "locuaz",
+   "callado",
+   "hablador",
+   "locuaces",
+   "lúcido",
+   1
+  ],
+  [
+   "menguante",
+   "creciente",
+   "decreciente",
+   "mengua",
+   "mendicante",
+   1
+  ],
+  [
+   "nefasto",
+   "beneficioso",
+   "funesto",
+   "dañino",
+   "nefando",
+   2
+  ],
+  [
+   "oriundo",
+   "foráneo",
+   "natural",
+   "originario",
+   "rotundo",
+   3
+  ],
+  [
+   "perpetuo",
+   "efímero",
+   "eterno",
+   "perenne",
+   "perplejo",
+   2
+  ],
+  [
+   "remiso",
+   "diligente",
+   "reacio",
+   "remoto",
+   "reticente",
+   3
+  ],
+  [
+   "sinuoso",
+   "recto",
+   "tortuoso",
+   "curvo",
+   "sinónimo",
+   2
+  ]
+ ],
+ "analogias": [
+  [
+   "Médico",
+   "hospital",
+   "Profesor",
+   "colegio",
+   "alumno",
+   "pizarra",
+   "libro",
+   "Lugar donde trabaja",
+   1
+  ],
+  [
+   "Pez",
+   "agua",
+   "Pájaro",
+   "aire",
+   "nido",
+   "pluma",
+   "árbol",
+   "Medio por el que se desplaza",
+   1
+  ],
+  [
+   "Libro",
+   "páginas",
+   "Bosque",
+   "árboles",
+   "hojas",
+   "animales",
+   "selva",
+   "El todo y las partes que lo forman",
+   1
+  ],
+  [
+   "Frío",
+   "calor",
+   "Oscuridad",
+   "luz",
+   "noche",
+   "sombra",
+   "negro",
+   "Opuestos",
+   1
+  ],
+  [
+   "Pintor",
+   "pincel",
+   "Escritor",
+   "pluma",
+   "libro",
+   "novela",
+   "papel",
+   "Herramienta con la que trabaja",
+   1
+  ],
+  [
+   "Semilla",
+   "árbol",
+   "Huevo",
+   "ave",
+   "nido",
+   "gallina",
+   "cáscara",
+   "Origen y resultado",
+   2
+  ],
+  [
+   "Termómetro",
+   "temperatura",
+   "Balanza",
+   "peso",
+   "kilo",
+   "equilibrio",
+   "báscula",
+   "Instrumento y lo que mide",
+   1
+  ],
+  [
+   "Contrato",
+   "firmar",
+   "Ley",
+   "promulgar",
+   "leer",
+   "cumplir",
+   "abogado",
+   "Acción formal que le da validez",
+   3
+  ],
+  [
+   "Hambre",
+   "comer",
+   "Sed",
+   "beber",
+   "agua",
+   "sequía",
+   "secar",
+   "Necesidad y acción que la satisface",
+   1
+  ],
+  [
+   "Capitán",
+   "barco",
+   "Director",
+   "empresa",
+   "jefe",
+   "despacho",
+   "trabajador",
+   "Quien dirige y lo dirigido",
+   1
+  ],
+  [
+   "Oveja",
+   "rebaño",
+   "Abeja",
+   "enjambre",
+   "colmena",
+   "miel",
+   "panal",
+   "Individuo y grupo",
+   2
+  ],
+  [
+   "Gota",
+   "lluvia",
+   "Copo",
+   "nieve",
+   "frío",
+   "hielo",
+   "invierno",
+   "Unidad y fenómeno",
+   2
+  ],
+  [
+   "Sinónimo",
+   "igual",
+   "Antónimo",
+   "opuesto",
+   "parecido",
+   "palabra",
+   "diccionario",
+   "Significado de la relación",
+   2
+  ],
+  [
+   "Kilómetro",
+   "distancia",
+   "Litro",
+   "volumen",
+   "agua",
+   "botella",
+   "peso",
+   "Unidad y magnitud",
+   2
+  ],
+  [
+   "Candidato",
+   "entrevista",
+   "Opositor",
+   "examen",
+   "plaza",
+   "temario",
+   "academia",
+   "Persona y prueba de selección",
+   2
+  ],
+  [
+   "Arquitecto",
+   "plano",
+   "Compositor",
+   "partitura",
+   "música",
+   "piano",
+   "orquesta",
+   "Profesional y documento que crea",
+   2
+  ],
+  [
+   "Ojo",
+   "ver",
+   "Oído",
+   "oír",
+   "oreja",
+   "sonido",
+   "sordo",
+   "Órgano y función",
+   1
+  ],
+  [
+   "Nómina",
+   "salario",
+   "Factura",
+   "importe",
+   "cliente",
+   "tienda",
+   "IVA",
+   "Documento y cantidad que recoge",
+   3
+  ],
+  [
+   "Enero",
+   "invierno",
+   "Julio",
+   "verano",
+   "agosto",
+   "calor",
+   "mes",
+   "Mes y estación",
+   1
+  ],
+  [
+   "Lápiz",
+   "grafito",
+   "Neumático",
+   "caucho",
+   "rueda",
+   "coche",
+   "aire",
+   "Objeto y material del que está hecho",
+   2
+  ],
+  [
+   "Despido",
+   "empresa",
+   "Dimisión",
+   "trabajador",
+   "carta",
+   "cese",
+   "jefe",
+   "Quién toma la decisión",
+   3
+  ],
+  [
+   "Prólogo",
+   "libro",
+   "Obertura",
+   "ópera",
+   "música",
+   "teatro",
+   "final",
+   "Parte inicial de una obra",
+   3
+  ],
+  [
+   "Miope",
+   "gafas",
+   "Cojo",
+   "muleta",
+   "pierna",
+   "andar",
+   "dolor",
+   "Limitación y ayuda que la compensa",
+   2
+  ],
+  [
+   "Ruido",
+   "silencio",
+   "Movimiento",
+   "quietud",
+   "velocidad",
+   "acción",
+   "baile",
+   "Presencia y ausencia",
+   2
+  ],
+  [
+   "Eslabón",
+   "cadena",
+   "Peldaño",
+   "escalera",
+   "subir",
+   "piso",
+   "barandilla",
+   "Elemento que se repite y conjunto",
+   2
+  ],
+  [
+   "Embajador",
+   "país",
+   "Abogado",
+   "cliente",
+   "juez",
+   "juicio",
+   "bufete",
+   "Quien representa y representado",
+   3
+  ],
+  [
+   "Agua",
+   "sed",
+   "Formación",
+   "desconocimiento",
+   "curso",
+   "aula",
+   "título",
+   "Lo que remedia una carencia",
+   3
+  ],
+  [
+   "Cuchillo",
+   "cortar",
+   "Escoba",
+   "barrer",
+   "suelo",
+   "palo",
+   "limpio",
+   "Utensilio y función",
+   1
+  ],
+  [
+   "Larva",
+   "mariposa",
+   "Renacuajo",
+   "rana",
+   "charca",
+   "sapo",
+   "pez",
+   "Estado inicial y adulto",
+   2
+  ],
+  [
+   "Plantilla",
+   "empleados",
+   "Claustro",
+   "profesores",
+   "colegio",
+   "alumnos",
+   "director",
+   "Colectivo y sus miembros",
+   3
+  ],
+  [
+   "Vacaciones",
+   "descanso",
+   "Formación",
+   "aprendizaje",
+   "curso",
+   "profesor",
+   "horario",
+   "Actividad y finalidad",
+   2
+  ],
+  [
+   "Sol",
+   "día",
+   "Luna",
+   "noche",
+   "estrella",
+   "satélite",
+   "cielo",
+   "Astro asociado a cada momento",
+   1
+  ],
+  [
+   "Escaso",
+   "abundante",
+   "Tímido",
+   "extrovertido",
+   "callado",
+   "miedoso",
+   "vergonzoso",
+   "Antónimos",
+   2
+  ],
+  [
+   "Prisa",
+   "sosiego",
+   "Bullicio",
+   "calma",
+   "ruido",
+   "fiesta",
+   "gente",
+   "Antónimos",
+   2
+  ],
+  [
+   "Mano",
+   "guante",
+   "Pie",
+   "calcetín",
+   "dedo",
+   "pierna",
+   "andar",
+   "Parte del cuerpo y prenda que la cubre",
+   1
+  ],
+  [
+   "Martillo",
+   "clavo",
+   "Destornillador",
+   "tornillo",
+   "herramienta",
+   "llave",
+   "madera",
+   "Herramienta y objeto sobre el que actúa",
+   1
+  ],
+  [
+   "Juez",
+   "sentencia",
+   "Médico",
+   "diagnóstico",
+   "hospital",
+   "enfermo",
+   "bata",
+   "Profesional y resultado de su trabajo",
+   2
+  ],
+  [
+   "Agua",
+   "sed",
+   "Comida",
+   "hambre",
+   "plato",
+   "cocina",
+   "sal",
+   "Lo que satisface una necesidad",
+   1
+  ],
+  [
+   "Brújula",
+   "norte",
+   "Reloj",
+   "hora",
+   "pulsera",
+   "tiempo",
+   "aguja",
+   "Instrumento y lo que indica",
+   2
+  ],
+  [
+   "Abeja",
+   "miel",
+   "Vaca",
+   "leche",
+   "prado",
+   "ternero",
+   "establo",
+   "Animal y lo que produce",
+   1
+  ],
+  [
+   "Cerradura",
+   "llave",
+   "Problema",
+   "solución",
+   "dificultad",
+   "pregunta",
+   "error",
+   "Lo que se abre o resuelve y lo que lo hace",
+   2
+  ],
+  [
+   "Papel",
+   "árbol",
+   "Vidrio",
+   "arena",
+   "ventana",
+   "botella",
+   "transparente",
+   "Material y su origen",
+   3
+  ],
+  [
+   "Huelga",
+   "trabajadores",
+   "Cierre patronal",
+   "empresarios",
+   "sindicato",
+   "fábrica",
+   "despido",
+   "Medida de presión y quién la adopta",
+   3
+  ],
+  [
+   "Oruga",
+   "mariposa",
+   "Niño",
+   "adulto",
+   "juguete",
+   "colegio",
+   "padre",
+   "Etapa inicial y adulta",
+   1
+  ],
+  [
+   "Poeta",
+   "poema",
+   "Escultor",
+   "estatua",
+   "mármol",
+   "cincel",
+   "museo",
+   "Autor y obra",
+   1
+  ],
+  [
+   "Verano",
+   "calor",
+   "Invierno",
+   "frío",
+   "nieve",
+   "diciembre",
+   "abrigo",
+   "Estación y temperatura",
+   1
+  ],
+  [
+   "Mapa",
+   "territorio",
+   "Plano",
+   "edificio",
+   "papel",
+   "arquitecto",
+   "escala",
+   "Representación y lo representado",
+   2
+  ],
+  [
+   "Herida",
+   "venda",
+   "Incendio",
+   "extintor",
+   "bombero",
+   "humo",
+   "fuego",
+   "Daño y lo que lo remedia",
+   2
+  ],
+  [
+   "Contraseña",
+   "cuenta",
+   "Llave",
+   "puerta",
+   "metal",
+   "bolsillo",
+   "casa",
+   "Lo que da acceso y a qué",
+   2
+  ],
+  [
+   "Lento",
+   "tortuga",
+   "Rápido",
+   "guepardo",
+   "caballo",
+   "coche",
+   "velocidad",
+   "Cualidad y animal que la simboliza",
+   2
+  ],
+  [
+   "Novela",
+   "capítulos",
+   "Obra de teatro",
+   "actos",
+   "actores",
+   "escenario",
+   "público",
+   "Obra y sus partes",
+   2
+  ],
+  [
+   "Cuchara",
+   "sopa",
+   "Tenedor",
+   "espaguetis",
+   "cuchillo",
+   "plato",
+   "mesa",
+   "Utensilio y alimento con que se usa",
+   1
+  ],
+  [
+   "Aprobar",
+   "suspender",
+   "Ganar",
+   "perder",
+   "jugar",
+   "premio",
+   "competir",
+   "Antónimos",
+   1
+  ],
+  [
+   "Currículum",
+   "candidato",
+   "Expediente",
+   "alumno",
+   "colegio",
+   "notas",
+   "profesor",
+   "Documento y persona a quien se refiere",
+   3
+  ],
+  [
+   "Dimitir",
+   "cargo",
+   "Abdicar",
+   "trono",
+   "rey",
+   "reino",
+   "corona",
+   "Renunciar y a qué se renuncia",
+   3
+  ]
+ ],
+ "intrusas": [
+  [
+   [
+    "manzana",
+    "pera",
+    "plátano"
+   ],
+   "lechuga",
+   "Las demás son frutas; la lechuga es una verdura.",
+   1
+  ],
+  [
+   [
+    "tenedor",
+    "cuchara",
+    "cuchillo"
+   ],
+   "plato",
+   "Las demás son cubiertos.",
+   1
+  ],
+  [
+   [
+    "nómina",
+    "salario",
+    "sueldo"
+   ],
+   "contrato",
+   "Las demás significan la retribución del trabajador.",
+   2
+  ],
+  [
+   [
+    "violín",
+    "guitarra",
+    "arpa"
+   ],
+   "flauta",
+   "Las demás son instrumentos de cuerda; la flauta es de viento.",
+   1
+  ],
+  [
+   [
+    "Madrid",
+    "París",
+    "Roma"
+   ],
+   "Barcelona",
+   "Las demás son capitales de país.",
+   1
+  ],
+  [
+   [
+    "alegre",
+    "contento",
+    "feliz"
+   ],
+   "aburrido",
+   "Las demás expresan alegría.",
+   1
+  ],
+  [
+   [
+    "correr",
+    "saltar",
+    "nadar"
+   ],
+   "dormir",
+   "Las demás son actividades físicas.",
+   1
+  ],
+  [
+   [
+    "triángulo",
+    "cuadrado",
+    "pentágono"
+   ],
+   "círculo",
+   "Las demás son polígonos (tienen lados rectos).",
+   2
+  ],
+  [
+   [
+    "Mercurio",
+    "Venus",
+    "Marte"
+   ],
+   "Luna",
+   "Las demás son planetas; la Luna es un satélite.",
+   1
+  ],
+  [
+   [
+    "selección",
+    "reclutamiento",
+    "entrevista"
+   ],
+   "auditoría",
+   "Las demás forman parte del proceso de incorporación de personal.",
+   2
+  ],
+  [
+   [
+    "leer",
+    "escribir",
+    "hablar"
+   ],
+   "comer",
+   "Las demás son formas de comunicación.",
+   1
+  ],
+  [
+   [
+    "perspicaz",
+    "sagaz",
+    "astuto"
+   ],
+   "ingenuo",
+   "Las demás son sinónimos de listo o despierto.",
+   2
+  ],
+  [
+   [
+    "roble",
+    "pino",
+    "encina"
+   ],
+   "rosal",
+   "Las demás son árboles; el rosal es un arbusto.",
+   2
+  ],
+  [
+   [
+    "kilo",
+    "gramo",
+    "tonelada"
+   ],
+   "litro",
+   "Las demás son unidades de masa; el litro es de volumen.",
+   2
+  ],
+  [
+   [
+    "abogado",
+    "juez",
+    "fiscal"
+   ],
+   "médico",
+   "Las demás son profesiones jurídicas.",
+   1
+  ],
+  [
+   [
+    "lunes",
+    "martes",
+    "jueves"
+   ],
+   "abril",
+   "Las demás son días de la semana.",
+   1
+  ],
+  [
+   [
+    "efímero",
+    "fugaz",
+    "breve"
+   ],
+   "perenne",
+   "Las demás significan de corta duración.",
+   2
+  ],
+  [
+   [
+    "cobre",
+    "hierro",
+    "aluminio"
+   ],
+   "madera",
+   "Las demás son metales.",
+   1
+  ],
+  [
+   [
+    "ballena",
+    "delfín",
+    "foca"
+   ],
+   "tiburón",
+   "Las demás son mamíferos; el tiburón es un pez.",
+   2
+  ],
+  [
+   [
+    "sustantivo",
+    "adjetivo",
+    "verbo"
+   ],
+   "sílaba",
+   "Las demás son categorías gramaticales.",
+   3
+  ],
+  [
+   [
+    "ratificar",
+    "confirmar",
+    "corroborar"
+   ],
+   "rectificar",
+   "Las demás significan reafirmar algo; rectificar es corregirlo.",
+   3
+  ],
+  [
+   [
+    "despido",
+    "dimisión",
+    "jubilación"
+   ],
+   "ascenso",
+   "Las demás son formas de extinción de la relación laboral.",
+   3
+  ],
+  [
+   [
+    "prolijo",
+    "extenso",
+    "detallado"
+   ],
+   "escueto",
+   "Las demás significan largo o minucioso.",
+   3
+  ],
+  [
+   [
+    "Cervantes",
+    "Lorca",
+    "Machado"
+   ],
+   "Velázquez",
+   "Los demás son escritores; Velázquez es pintor.",
+   2
+  ],
+  [
+   [
+    "húmedo",
+    "mojado",
+    "empapado"
+   ],
+   "árido",
+   "Las demás indican presencia de agua.",
+   2
+  ],
+  [
+   [
+    "sueldo",
+    "paga extra",
+    "dietas"
+   ],
+   "IRPF",
+   "Las demás son cantidades que cobra el trabajador; el IRPF es una retención.",
+   3
+  ],
+  [
+   [
+    "inocuo",
+    "inofensivo",
+    "benigno"
+   ],
+   "nocivo",
+   "Las demás significan que no hace daño.",
+   3
+  ],
+  [
+   [
+    "octubre",
+    "noviembre",
+    "diciembre"
+   ],
+   "marzo",
+   "Las demás son meses del último trimestre.",
+   2
+  ],
+  [
+   [
+    "hexágono",
+    "cubo",
+    "pirámide"
+   ],
+   "esfera",
+   "Las demás tienen caras o lados planos.",
+   3
+  ],
+  [
+   [
+    "anuencia",
+    "consentimiento",
+    "beneplácito"
+   ],
+   "veto",
+   "Las demás significan permiso o aprobación.",
+   3
+  ],
+  [
+   [
+    "rojo",
+    "azul",
+    "amarillo"
+   ],
+   "redondo",
+   "Las demás son colores.",
+   1
+  ],
+  [
+   [
+    "avión",
+    "helicóptero",
+    "avioneta"
+   ],
+   "submarino",
+   "Las demás vuelan.",
+   1
+  ],
+  [
+   [
+    "Sevilla",
+    "Cádiz",
+    "Huelva"
+   ],
+   "Valencia",
+   "Las demás son provincias andaluzas.",
+   2
+  ],
+  [
+   [
+    "nómina",
+    "finiquito",
+    "indemnización"
+   ],
+   "currículum",
+   "Las demás son pagos al trabajador.",
+   2
+  ],
+  [
+   [
+    "lápiz",
+    "bolígrafo",
+    "rotulador"
+   ],
+   "goma",
+   "Los demás sirven para escribir.",
+   1
+  ],
+  [
+   [
+    "sumar",
+    "restar",
+    "multiplicar"
+   ],
+   "redondear",
+   "Las demás son operaciones aritméticas básicas.",
+   2
+  ],
+  [
+   [
+    "guitarra",
+    "piano",
+    "violín"
+   ],
+   "partitura",
+   "Los demás son instrumentos.",
+   1
+  ],
+  [
+   [
+    "catorce",
+    "veintiocho",
+    "cuarenta y dos"
+   ],
+   "cincuenta",
+   "Los demás son múltiplos de 7.",
+   3
+  ],
+  [
+   [
+    "león",
+    "tigre",
+    "pantera"
+   ],
+   "lobo",
+   "Los demás son felinos.",
+   2
+  ],
+  [
+   [
+    "acero",
+    "bronce",
+    "latón"
+   ],
+   "cobre",
+   "Los demás son aleaciones; el cobre es un metal puro.",
+   3
+  ],
+  [
+   [
+    "sereno",
+    "tranquilo",
+    "sosegado"
+   ],
+   "inquieto",
+   "Las demás significan calmado.",
+   1
+  ],
+  [
+   [
+    "Duero",
+    "Tajo",
+    "Guadiana"
+   ],
+   "Ebro",
+   "Los demás desembocan en Portugal (océano Atlántico); el Ebro en el Mediterráneo.",
+   3
+  ],
+  [
+   [
+    "junio",
+    "julio",
+    "agosto"
+   ],
+   "mayo",
+   "Los demás son meses de verano.",
+   1
+  ],
+  [
+   [
+    "entrevista",
+    "dinámica de grupo",
+    "test psicotécnico"
+   ],
+   "nómina",
+   "Las demás son pruebas de selección.",
+   2
+  ],
+  [
+   [
+    "perro",
+    "gato",
+    "caballo"
+   ],
+   "águila",
+   "Los demás son mamíferos.",
+   1
+  ],
+  [
+   [
+    "hexágono",
+    "octógono",
+    "pentágono"
+   ],
+   "cubo",
+   "Los demás son figuras planas.",
+   2
+  ],
+  [
+   [
+    "aprobar",
+    "autorizar",
+    "consentir"
+   ],
+   "denegar",
+   "Las demás significan permitir.",
+   2
+  ],
+  [
+   [
+    "Picasso",
+    "Goya",
+    "Dalí"
+   ],
+   "Cervantes",
+   "Los demás son pintores.",
+   1
+  ],
+  [
+   [
+    "ojo",
+    "oído",
+    "nariz"
+   ],
+   "corazón",
+   "Los demás son órganos de los sentidos.",
+   2
+  ],
+  [
+   [
+    "ochenta",
+    "noventa",
+    "setenta"
+   ],
+   "quince",
+   "Los demás son decenas.",
+   2
+  ]
+ ],
+ "series": [
+  [
+   [
+    "enero",
+    "marzo",
+    "mayo"
+   ],
+   "julio",
+   [
+    "junio",
+    "agosto",
+    "abril"
+   ],
+   "Meses saltando uno.",
+   1
+  ],
+  [
+   [
+    "lunes",
+    "miércoles",
+    "viernes"
+   ],
+   "domingo",
+   [
+    "sábado",
+    "jueves",
+    "martes"
+   ],
+   "Días de la semana saltando uno.",
+   1
+  ],
+  [
+   [
+    "uno",
+    "tres",
+    "cinco"
+   ],
+   "siete",
+   [
+    "seis",
+    "ocho",
+    "nueve"
+   ],
+   "Números impares.",
+   1
+  ],
+  [
+   [
+    "primavera",
+    "verano",
+    "otoño"
+   ],
+   "invierno",
+   [
+    "diciembre",
+    "frío",
+    "estación"
+   ],
+   "Estaciones en orden.",
+   1
+  ],
+  [
+   [
+    "segundo",
+    "minuto",
+    "hora"
+   ],
+   "día",
+   [
+    "semana",
+    "reloj",
+    "tiempo"
+   ],
+   "Unidades de tiempo de menor a mayor, sin saltar ninguna.",
+   2
+  ],
+  [
+   [
+    "milímetro",
+    "centímetro",
+    "decímetro"
+   ],
+   "metro",
+   [
+    "kilómetro",
+    "decámetro",
+    "regla"
+   ],
+   "Unidades de longitud consecutivas.",
+   2
+  ],
+  [
+   [
+    "semilla",
+    "brote",
+    "planta"
+   ],
+   "flor",
+   [
+    "raíz",
+    "tierra",
+    "agua"
+   ],
+   "Fases del crecimiento de una planta.",
+   2
+  ],
+  [
+   [
+    "infancia",
+    "adolescencia",
+    "juventud"
+   ],
+   "madurez",
+   [
+    "vejez",
+    "niñez",
+    "edad"
+   ],
+   "Etapas de la vida en orden.",
+   2
+  ],
+  [
+   [
+    "solicitud",
+    "entrevista",
+    "contratación"
+   ],
+   "incorporación",
+   [
+    "despido",
+    "nómina",
+    "currículum"
+   ],
+   "Fases del proceso de selección.",
+   2
+  ],
+  [
+   [
+    "do",
+    "re",
+    "mi"
+   ],
+   "fa",
+   [
+    "sol",
+    "la",
+    "si"
+   ],
+   "Notas musicales en orden.",
+   1
+  ],
+  [
+   [
+    "dos",
+    "cuatro",
+    "ocho"
+   ],
+   "dieciséis",
+   [
+    "diez",
+    "doce",
+    "treinta y dos"
+   ],
+   "Cada número es el doble del anterior.",
+   2
+  ],
+  [
+   [
+    "A",
+    "D",
+    "G"
+   ],
+   "J",
+   [
+    "H",
+    "K",
+    "I"
+   ],
+   "Letras saltando dos.",
+   2
+  ],
+  [
+   [
+    "diciembre",
+    "octubre",
+    "agosto"
+   ],
+   "junio",
+   [
+    "julio",
+    "mayo",
+    "septiembre"
+   ],
+   "Meses hacia atrás saltando uno.",
+   3
+  ],
+  [
+   [
+    "domingo",
+    "jueves",
+    "lunes"
+   ],
+   "viernes",
+   [
+    "martes",
+    "sábado",
+    "miércoles"
+   ],
+   "Días avanzando cuatro cada vez.",
+   3
+  ],
+  [
+   [
+    "siglo",
+    "década",
+    "lustro"
+   ],
+   "año",
+   [
+    "mes",
+    "milenio",
+    "bienio"
+   ],
+   "Periodos de tiempo de mayor a menor (100, 10, 5, 1 años).",
+   3
+  ],
+  [
+   [
+    "norte",
+    "este",
+    "sur"
+   ],
+   "oeste",
+   [
+    "noreste",
+    "norte",
+    "centro"
+   ],
+   "Puntos cardinales en el sentido de las agujas del reloj.",
+   1
+  ],
+  [
+   [
+    "bisabuelo",
+    "abuelo",
+    "padre"
+   ],
+   "hijo",
+   [
+    "nieto",
+    "tío",
+    "primo"
+   ],
+   "Generaciones de mayor a menor.",
+   1
+  ],
+  [
+   [
+    "desayuno",
+    "almuerzo",
+    "merienda"
+   ],
+   "cena",
+   [
+    "comida",
+    "postre",
+    "aperitivo"
+   ],
+   "Comidas del día en orden.",
+   1
+  ],
+  [
+   [
+    "gramo",
+    "decagramo",
+    "hectogramo"
+   ],
+   "kilogramo",
+   [
+    "tonelada",
+    "miligramo",
+    "litro"
+   ],
+   "Unidades de masa, multiplicando por 10.",
+   2
+  ],
+  [
+   [
+    "primero",
+    "tercero",
+    "quinto"
+   ],
+   "séptimo",
+   [
+    "sexto",
+    "octavo",
+    "noveno"
+   ],
+   "Ordinales impares.",
+   2
+  ],
+  [
+   [
+    "tres",
+    "seis",
+    "doce"
+   ],
+   "veinticuatro",
+   [
+    "dieciocho",
+    "quince",
+    "treinta"
+   ],
+   "Cada número es el doble del anterior.",
+   2
+  ],
+  [
+   [
+    "Z",
+    "X",
+    "V"
+   ],
+   "T",
+   [
+    "U",
+    "S",
+    "R"
+   ],
+   "Letras hacia atrás saltando una.",
+   2
+  ],
+  [
+   [
+    "sábado",
+    "jueves",
+    "martes"
+   ],
+   "domingo",
+   [
+    "lunes",
+    "miércoles",
+    "viernes"
+   ],
+   "Días hacia atrás saltando uno.",
+   3
+  ],
+  [
+   [
+    "noviembre",
+    "agosto",
+    "mayo"
+   ],
+   "febrero",
+   [
+    "marzo",
+    "enero",
+    "abril"
+   ],
+   "Meses hacia atrás de tres en tres.",
+   3
+  ],
+  [
+   [
+    "cien",
+    "cincuenta",
+    "veinticinco"
+   ],
+   "doce y medio",
+   [
+    "diez",
+    "quince",
+    "veinte"
+   ],
+   "Cada número es la mitad del anterior.",
+   3
+  ]
+ ],
+ "textos": [
+  {
+   "texto": "La evaluación del desempeño es un proceso sistemático mediante el cual una organización valora el rendimiento de sus empleados en relación con unos objetivos previamente definidos. Bien diseñada, permite detectar necesidades de formación, orientar planes de carrera y fundamentar decisiones retributivas. Sin embargo, cuando se limita a una entrevista anual sin seguimiento, suele percibirse como un trámite burocrático y pierde gran parte de su utilidad.",
+   "preguntas": [
+    [
+     "Según el texto, la evaluación del desempeño valora el rendimiento en relación con:",
+     "Unos objetivos definidos previamente",
+     "La opinión de los compañeros",
+     "Los resultados de la competencia",
+     "El salario del empleado",
+     "El texto dice: «en relación con unos objetivos previamente definidos»."
+    ],
+    [
+     "¿Qué riesgo menciona el texto?",
+     "Que se perciba como un trámite si no hay seguimiento",
+     "Que aumenten los costes de formación",
+     "Que los empleados abandonen la empresa",
+     "Que se reduzcan los salarios",
+     "Si se limita a una entrevista anual sin seguimiento, se percibe como un trámite."
+    ],
+    [
+     "¿Cuál de estas utilidades NO aparece en el texto?",
+     "Reducir la plantilla",
+     "Detectar necesidades de formación",
+     "Orientar planes de carrera",
+     "Fundamentar decisiones retributivas",
+     "El texto no menciona reducir la plantilla."
+    ]
+   ]
+  },
+  {
+   "texto": "El teletrabajo se extendió de forma masiva en pocos meses. Muchas empresas descubrieron que la productividad no caía, e incluso aumentaba en algunas tareas. No obstante, también aparecieron dificultades: la desconexión digital, el aislamiento de algunos trabajadores y la dificultad de integrar a las nuevas incorporaciones. Por ello, numerosas organizaciones han optado por modelos híbridos que combinan días presenciales y en remoto.",
+   "preguntas": [
+    [
+     "Según el texto, ¿qué ocurrió con la productividad?",
+     "No cayó y en algunas tareas aumentó",
+     "Cayó en todas las tareas",
+     "Aumentó en todas las empresas",
+     "No se pudo medir",
+     "«La productividad no caía, e incluso aumentaba en algunas tareas»."
+    ],
+    [
+     "¿Por qué muchas organizaciones adoptan modelos híbridos?",
+     "Para compensar las dificultades del teletrabajo",
+     "Porque es obligatorio por ley",
+     "Porque la productividad bajó",
+     "Para reducir salarios",
+     "El «Por ello» conecta los modelos híbridos con las dificultades citadas."
+    ],
+    [
+     "¿Qué dificultad se menciona respecto a los nuevos empleados?",
+     "Integrarlos en la empresa",
+     "Pagarles la nómina",
+     "Formarlos en informática",
+     "Encontrar candidatos",
+     "Se menciona «la dificultad de integrar a las nuevas incorporaciones»."
+    ]
+   ]
+  },
+  {
+   "texto": "La motivación laboral no depende únicamente del salario. Diversos estudios muestran que, una vez cubiertas las necesidades económicas básicas, factores como la autonomía, el reconocimiento y la posibilidad de desarrollo profesional influyen más en el compromiso de las personas. Un aumento de sueldo puede elevar la satisfacción a corto plazo, pero su efecto tiende a diluirse con el tiempo.",
+   "preguntas": [
+    [
+     "¿Cuál es la idea principal del texto?",
+     "La motivación depende de más factores que el salario",
+     "El salario es lo único que motiva",
+     "Los estudios sobre motivación no son fiables",
+     "La autonomía reduce el compromiso",
+     "El texto empieza: «La motivación laboral no depende únicamente del salario»."
+    ],
+    [
+     "Según el texto, el efecto de una subida de sueldo:",
+     "Tiende a diluirse con el tiempo",
+     "Dura siempre",
+     "Es negativo",
+     "Aumenta con los años",
+     "«Su efecto tiende a diluirse con el tiempo»."
+    ],
+    [
+     "¿Cuándo pasan a influir más la autonomía y el reconocimiento?",
+     "Una vez cubiertas las necesidades económicas básicas",
+     "Antes de cobrar el primer sueldo",
+     "Solo en empresas grandes",
+     "Cuando se reduce el salario",
+     "Así lo indica la segunda frase del texto."
+    ]
+   ]
+  },
+  {
+   "texto": "Antes de publicar una oferta de empleo, conviene realizar un análisis del puesto. Este análisis recoge las funciones, responsabilidades, condiciones de trabajo y competencias necesarias. A partir de él se elabora el perfil del candidato ideal, que servirá de referencia durante todo el proceso de selección. Omitir este paso suele provocar procesos más largos y contrataciones poco adecuadas.",
+   "preguntas": [
+    [
+     "¿Qué se elabora a partir del análisis del puesto?",
+     "El perfil del candidato ideal",
+     "La nómina del puesto",
+     "El contrato de trabajo",
+     "El plan de vacaciones",
+     "«A partir de él se elabora el perfil del candidato ideal»."
+    ],
+    [
+     "Según el texto, omitir el análisis del puesto suele provocar:",
+     "Procesos más largos y contrataciones poco adecuadas",
+     "Más candidatos",
+     "Salarios más altos",
+     "Menos entrevistas",
+     "Así lo dice la última frase."
+    ],
+    [
+     "¿En qué momento debe hacerse el análisis del puesto?",
+     "Antes de publicar la oferta",
+     "Después de contratar",
+     "Durante la entrevista",
+     "Al final del periodo de prueba",
+     "«Antes de publicar una oferta de empleo, conviene realizar un análisis del puesto»."
+    ]
+   ]
+  },
+  {
+   "texto": "El absentismo laboral es la ausencia del trabajador de su puesto durante el horario establecido. Puede ser justificado, como en el caso de una baja médica, o injustificado. Sus causas son variadas: problemas de salud, mal clima laboral o falta de motivación. Las empresas que analizan los datos de absentismo y actúan sobre sus causas suelen reducirlo más que aquellas que solo aplican sanciones.",
+   "preguntas": [
+    [
+     "Según el texto, una baja médica es un ejemplo de absentismo:",
+     "Justificado",
+     "Injustificado",
+     "Sancionable",
+     "Voluntario",
+     "El texto pone la baja médica como ejemplo de absentismo justificado."
+    ],
+    [
+     "¿Qué empresas reducen más el absentismo, según el texto?",
+     "Las que analizan los datos y actúan sobre las causas",
+     "Las que solo sancionan",
+     "Las que suben los salarios",
+     "Las más grandes",
+     "Lo afirma la última frase."
+    ],
+    [
+     "¿Cuál de estas causas NO se menciona?",
+     "La distancia al trabajo",
+     "Problemas de salud",
+     "Mal clima laboral",
+     "Falta de motivación",
+     "La distancia al trabajo no aparece en el texto."
+    ]
+   ]
+  },
+  {
+   "texto": "Las entrevistas por competencias parten de una idea sencilla: la mejor forma de predecir el comportamiento futuro es conocer el comportamiento pasado en situaciones similares. Por eso el entrevistador no pregunta qué haría el candidato, sino qué hizo en una situación concreta, cómo actuó y qué resultado obtuvo. Las respuestas vagas o hipotéticas aportan poca información.",
+   "preguntas": [
+    [
+     "¿En qué idea se basan las entrevistas por competencias?",
+     "El comportamiento pasado predice el futuro",
+     "Las respuestas hipotéticas son las más útiles",
+     "El currículum es suficiente",
+     "La primera impresión es la que cuenta",
+     "Lo dice la primera frase del texto."
+    ],
+    [
+     "¿Qué tipo de pregunta encaja con este método?",
+     "Cuénteme una ocasión en la que resolvió un conflicto",
+     "¿Qué haría si tuviera un conflicto?",
+     "¿Cuál es su color favorito?",
+     "¿Dónde se ve dentro de diez años?",
+     "Se pregunta por lo que hizo en una situación concreta."
+    ],
+    [
+     "Según el texto, las respuestas vagas o hipotéticas:",
+     "Aportan poca información",
+     "Son las mejores",
+     "Están prohibidas",
+     "Demuestran creatividad",
+     "Así lo indica la última frase."
+    ]
+   ]
+  },
+  {
+   "texto": "El plan de acogida facilita la integración de los nuevos empleados. Suele incluir una presentación de la organización, de sus normas y del equipo, así como la asignación de un compañero de referencia durante las primeras semanas. Las organizaciones que lo aplican registran menos abandonos durante el periodo de prueba y una adaptación más rápida al puesto.",
+   "preguntas": [
+    [
+     "¿Cuál es la finalidad del plan de acogida?",
+     "Facilitar la integración de los nuevos empleados",
+     "Seleccionar candidatos",
+     "Calcular las nóminas",
+     "Evaluar el desempeño anual",
+     "Es lo que dice la primera frase."
+    ],
+    [
+     "Según el texto, ¿qué efecto tiene aplicar un plan de acogida?",
+     "Menos abandonos durante el periodo de prueba",
+     "Más horas extra",
+     "Salarios más bajos",
+     "Más bajas médicas",
+     "Lo indica la última frase."
+    ],
+    [
+     "¿Qué figura se asigna al nuevo empleado?",
+     "Un compañero de referencia",
+     "Un abogado",
+     "Un evaluador externo",
+     "Un representante sindical",
+     "«La asignación de un compañero de referencia»."
+    ]
+   ]
+  },
+  {
+   "texto": "La formación continua permite a los trabajadores actualizar sus conocimientos ante los cambios tecnológicos y organizativos. Para que sea eficaz, debe partir de un diagnóstico de necesidades y evaluarse después de su realización, no solo en cuanto a la satisfacción de los asistentes, sino también en cuanto a su aplicación en el puesto de trabajo.",
+   "preguntas": [
+    [
+     "Según el texto, ¿de qué debe partir la formación para ser eficaz?",
+     "De un diagnóstico de necesidades",
+     "De la satisfacción de los asistentes",
+     "Del presupuesto disponible",
+     "De la opinión del director",
+     "«Debe partir de un diagnóstico de necesidades»."
+    ],
+    [
+     "Además de la satisfacción, ¿qué aspecto debe evaluarse?",
+     "Su aplicación en el puesto de trabajo",
+     "El precio del curso",
+     "La duración del curso",
+     "El número de asistentes",
+     "El texto pide evaluar también la aplicación en el puesto."
+    ]
+   ]
+  }
+ ],
+ "frases": [
+  [
+   "El departamento de recursos humanos publicó ayer la oferta de empleo",
+   1
+  ],
+  [
+   "Los candidatos deberán presentar su currículum antes del viernes",
+   1
+  ],
+  [
+   "La entrevista personal se realizará la próxima semana en la sede central",
+   2
+  ],
+  [
+   "Una buena comunicación interna mejora el clima laboral de la empresa",
+   2
+  ],
+  [
+   "El nuevo plan de formación incluye cursos de idiomas y de informática",
+   2
+  ],
+  [
+   "Todos los trabajadores tienen derecho a disfrutar de sus vacaciones anuales",
+   1
+  ],
+  [
+   "La evaluación del desempeño permite detectar necesidades de formación",
+   2
+  ],
+  [
+   "El equipo terminó el proyecto antes de la fecha prevista",
+   1
+  ],
+  [
+   "Para aprobar el examen es necesario practicar todos los días con constancia",
+   2
+  ],
+  [
+   "La empresa ha decidido ampliar su plantilla durante el próximo año",
+   2
+  ],
+  [
+   "Las nóminas se abonarán el último día hábil de cada mes",
+   2
+  ],
+  [
+   "El periodo de prueba de este contrato tiene una duración de seis meses",
+   3
+  ],
+  [
+   "La motivación de los empleados depende de muchos factores además del salario",
+   3
+  ],
+  [
+   "El responsable de selección revisará las candidaturas recibidas esta tarde",
+   3
+  ],
+  [
+   "Una correcta planificación evita retrasos innecesarios en los proyectos",
+   2
+  ],
+  [
+   "Mi hermana prepara las oposiciones con mucha ilusión y esfuerzo",
+   1
+  ],
+  [
+   "La biblioteca municipal amplía su horario durante la época de exámenes",
+   2
+  ],
+  [
+   "El tren con destino a Sevilla saldrá con diez minutos de retraso",
+   1
+  ],
+  [
+   "Los resultados del proceso selectivo se publicarán en la página web oficial",
+   3
+  ],
+  [
+   "La policía detuvo a los ladrones a la salida del banco",
+   1
+  ],
+  [
+   "El barco naufragó cerca de las costas gallegas",
+   1
+  ],
+  [
+   "Una buena sonrisa sirve para levantar el ánimo",
+   2
+  ],
+  [
+   "El teléfono se rompió al descolgarlo",
+   1
+  ],
+  [
+   "La madre repartió el pan entre sus hijos",
+   1
+  ],
+  [
+   "Los automóviles evolucionan mucho con el paso del tiempo",
+   2
+  ],
+  [
+   "Las flores del jardín están marchitas por el calor",
+   1
+  ],
+  [
+   "El equipo ganó la copa de Europa el año pasado",
+   2
+  ],
+  [
+   "La técnica de selección entrevistó a cinco candidatos",
+   2
+  ],
+  [
+   "El ayuntamiento abrió el plazo de inscripción en enero",
+   2
+  ],
+  [
+   "Los opositores repasan el temario todas las tardes",
+   1
+  ],
+  [
+   "La directora firmó los contratos antes de la reunión",
+   2
+  ],
+  [
+   "El informe anual recoge los datos de absentismo de la plantilla",
+   3
+  ],
+  [
+   "El jurado valoró la experiencia y la formación de los aspirantes",
+   3
+  ],
+  [
+   "Durante el verano la oficina abre solo por las mañanas",
+   2
+  ],
+  [
+   "Cada trabajador recibirá una copia firmada de su contrato",
+   3
+  ]
+ ],
+ "ortografia": [
+  [
+   "exceso",
+   "ecceso"
+  ],
+  [
+   "anhelar",
+   "anelar"
+  ],
+  [
+   "agasajar",
+   "agasagar"
+  ],
+  [
+   "apatía",
+   "apathía"
+  ],
+  [
+   "método",
+   "méthodo"
+  ],
+  [
+   "mestizo",
+   "mestiso"
+  ],
+  [
+   "alabanza",
+   "alavanza"
+  ],
+  [
+   "éxtasis",
+   "estasis"
+  ],
+  [
+   "fantasma",
+   "fatasma"
+  ],
+  [
+   "agenda",
+   "ajenda"
+  ],
+  [
+   "estorbo",
+   "extorbo"
+  ],
+  [
+   "abstracto",
+   "abtracto"
+  ],
+  [
+   "exhausto",
+   "exausto"
+  ],
+  [
+   "exhibir",
+   "exibir"
+  ],
+  [
+   "vaivén",
+   "vaiben"
+  ],
+  [
+   "absorber",
+   "absorver"
+  ],
+  [
+   "advertir",
+   "adbertir"
+  ],
+  [
+   "ahorrar",
+   "aorrar"
+  ],
+  [
+   "almohada",
+   "almoada"
+  ],
+  [
+   "ambiguo",
+   "anbiguo"
+  ],
+  [
+   "atmósfera",
+   "atmósphera"
+  ],
+  [
+   "autobús",
+   "autovús"
+  ],
+  [
+   "avergonzar",
+   "abergonzar"
+  ],
+  [
+   "bienvenido",
+   "bienbenido"
+  ],
+  [
+   "bisabuelo",
+   "visabuelo"
+  ],
+  [
+   "boina",
+   "boína"
+  ],
+  [
+   "bombilla",
+   "bonbilla"
+  ],
+  [
+   "cohibir",
+   "coibir"
+  ],
+  [
+   "cónyuge",
+   "cónyugue"
+  ],
+  [
+   "convalecer",
+   "combalecer"
+  ],
+  [
+   "deshacer",
+   "desacer"
+  ],
+  [
+   "desahucio",
+   "desaucio"
+  ],
+  [
+   "dirigir",
+   "dirijir"
+  ],
+  [
+   "efervescente",
+   "eferbescente"
+  ],
+  [
+   "enhorabuena",
+   "enorabuena"
+  ],
+  [
+   "escéptico",
+   "esceptico"
+  ],
+  [
+   "espontáneo",
+   "expontáneo"
+  ],
+  [
+   "exagerar",
+   "exajerar"
+  ],
+  [
+   "excavar",
+   "escavar"
+  ],
+  [
+   "extravagante",
+   "estravagante"
+  ],
+  [
+   "garaje",
+   "garage"
+  ],
+  [
+   "geranio",
+   "jeranio"
+  ],
+  [
+   "hilvanar",
+   "ilvanar"
+  ],
+  [
+   "hipótesis",
+   "hipótesys"
+  ],
+  [
+   "hogar",
+   "ogar"
+  ],
+  [
+   "huésped",
+   "güésped"
+  ],
+  [
+   "inherente",
+   "inerente"
+  ],
+  [
+   "jirafa",
+   "girafa"
+  ],
+  [
+   "llevar",
+   "yevar"
+  ],
+  [
+   "mohíno",
+   "moíno"
+  ],
+  [
+   "nostalgia",
+   "nostaljia"
+  ],
+  [
+   "objetivo",
+   "ovjetivo"
+  ],
+  [
+   "potaje",
+   "potage"
+  ],
+  [
+   "prohibir",
+   "proibir"
+  ],
+  [
+   "reembolso",
+   "rembolso"
+  ],
+  [
+   "sobrevivir",
+   "sobrebivir"
+  ],
+  [
+   "subvención",
+   "suvención"
+  ],
+  [
+   "tejer",
+   "tejér"
+  ],
+  [
+   "vagabundo",
+   "bagabundo"
+  ],
+  [
+   "vegetal",
+   "bejetal"
+  ],
+  [
+   "vehemente",
+   "veemente"
+  ],
+  [
+   "vislumbrar",
+   "bislumbrar"
+  ],
+  [
+   "zanahoria",
+   "zanaoria"
+  ],
+  [
+   "adecuado",
+   "adequado"
+  ],
+  [
+   "acelerar",
+   "aselerar"
+  ],
+  [
+   "cirugía",
+   "ciruguía"
+  ],
+  [
+   "extradición",
+   "extradicción"
+  ],
+  [
+   "bizcocho",
+   "biscocho"
+  ],
+  [
+   "silogismo",
+   "silojismo"
+  ],
+  [
+   "afasia",
+   "lafasia"
+  ],
+  [
+   "coherente",
+   "coerente"
+  ],
+  [
+   "deshidratar",
+   "desidratar"
+  ],
+  [
+   "excelente",
+   "exelente"
+  ],
+  [
+   "absolver",
+   "asolver"
+  ],
+  [
+   "exhalar",
+   "exalar"
+  ],
+  [
+   "herrumbre",
+   "errumbre"
+  ],
+  [
+   "subrayar",
+   "subrallar"
+  ]
+ ],
+ "analogiasDobles": [
+  [
+   "Madera",
+   "silla",
+   "Cristal",
+   "botella",
+   [
+    "Plástico – cristal",
+    "Hierro – plástico",
+    "Cartón – madera"
+   ],
+   "Material del que está hecho cada objeto.",
+   1
+  ],
+  [
+   "Cebada",
+   "cerveza",
+   "Manzana",
+   "sidra",
+   [
+    "Lúpulo – manzana",
+    "Cebada – pomelo",
+    "Uva – manzana"
+   ],
+   "Materia prima de cada bebida.",
+   1
+  ],
+  [
+   "Dulce",
+   "pastel",
+   "Ácido",
+   "limón",
+   [
+    "Sabroso – agrio",
+    "Delicioso – ácido",
+    "Dulce – áspero"
+   ],
+   "Sabor característico.",
+   1
+  ],
+  [
+   "Tierra",
+   "montaña",
+   "Agua",
+   "mar",
+   [
+    "Tierra – océano",
+    "Roca – lago",
+    "Nieve – mar"
+   ],
+   "Elemento del que está formado.",
+   2
+  ],
+  [
+   "Claridad",
+   "día",
+   "Oscuridad",
+   "noche",
+   [
+    "Resplandor – oscuridad",
+    "Brillar – opaco",
+    "Claridad – opacidad"
+   ],
+   "Característica de cada momento.",
+   2
+  ],
+  [
+   "Pie",
+   "zapato",
+   "Mano",
+   "guante",
+   [
+    "Dedo – anillo",
+    "Cabeza – pelo",
+    "Pierna – rodilla"
+   ],
+   "Parte del cuerpo y prenda que la cubre.",
+   1
+  ],
+  [
+   "Piloto",
+   "avión",
+   "Capitán",
+   "barco",
+   [
+    "Conductor – volante",
+    "Marinero – puerto",
+    "Azafata – pasajero"
+   ],
+   "Quién dirige cada medio de transporte.",
+   1
+  ],
+  [
+   "Lana",
+   "oveja",
+   "Seda",
+   "gusano",
+   [
+    "Algodón – planta",
+    "Leche – vaca",
+    "Pluma – pato"
+   ],
+   "Fibra y animal que la produce.",
+   2
+  ],
+  [
+   "Pintor",
+   "cuadro",
+   "Escritor",
+   "novela",
+   [
+    "Pincel – lienzo",
+    "Lector – libro",
+    "Museo – biblioteca"
+   ],
+   "Autor y obra.",
+   1
+  ],
+  [
+   "Hoja",
+   "árbol",
+   "Pétalo",
+   "flor",
+   [
+    "Raíz – tallo",
+    "Rama – tronco",
+    "Semilla – fruto"
+   ],
+   "Parte y todo.",
+   2
+  ],
+  [
+   "Grifo",
+   "agua",
+   "Interruptor",
+   "luz",
+   [
+    "Enchufe – cable",
+    "Bombilla – lámpara",
+    "Pila – energía"
+   ],
+   "Lo que controla el paso de cada cosa.",
+   2
+  ],
+  [
+   "Lunes",
+   "semana",
+   "Enero",
+   "año",
+   [
+    "Día – mes",
+    "Domingo – fin de semana",
+    "Verano – estación"
+   ],
+   "Primera parte de cada periodo.",
+   2
+  ],
+  [
+   "Hambre",
+   "comer",
+   "Sueño",
+   "dormir",
+   [
+    "Cansancio – correr",
+    "Cama – noche",
+    "Sed – agua"
+   ],
+   "Necesidad y acción que la satisface.",
+   1
+  ],
+  [
+   "Juez",
+   "juzgado",
+   "Profesor",
+   "colegio",
+   [
+    "Abogado – juicio",
+    "Alumno – aula",
+    "Director – despacho"
+   ],
+   "Profesional y lugar de trabajo.",
+   1
+  ],
+  [
+   "Gramo",
+   "peso",
+   "Metro",
+   "longitud",
+   [
+    "Litro – agua",
+    "Kilo – masa",
+    "Centímetro – regla"
+   ],
+   "Unidad y magnitud que mide.",
+   2
+  ],
+  [
+   "Huevo",
+   "gallina",
+   "Leche",
+   "vaca",
+   [
+    "Pollo – granja",
+    "Queso – oveja",
+    "Miel – colmena"
+   ],
+   "Producto y animal que lo da.",
+   1
+  ],
+  [
+   "Oír",
+   "oído",
+   "Ver",
+   "ojo",
+   [
+    "Escuchar – sonido",
+    "Mirar – gafas",
+    "Tocar – piel"
+   ],
+   "Acción y órgano que la realiza.",
+   2
+  ],
+  [
+   "Contratar",
+   "empleado",
+   "Matricular",
+   "alumno",
+   [
+    "Despedir – jefe",
+    "Enseñar – profesor",
+    "Aprobar – examen"
+   ],
+   "Acción de alta y quién la recibe.",
+   3
+  ],
+  [
+   "Anverso",
+   "reverso",
+   "Cara",
+   "cruz",
+   [
+    "Moneda – billete",
+    "Frente – espalda",
+    "Arriba – abajo"
+   ],
+   "Las dos caras de algo.",
+   3
+  ],
+  [
+   "Cuartel",
+   "soldado",
+   "Convento",
+   "monja",
+   [
+    "Iglesia – cura",
+    "Guardia – policía",
+    "Celda – preso"
+   ],
+   "Lugar y quien vive en él.",
+   3
+  ]
+ ],
+ "sinIntruso": [
+  [
+   "ANTIPATÍA",
+   [
+    "aversión",
+    "aborrecimiento",
+    "desafecto"
+   ],
+   "disciplina",
+   1
+  ],
+  [
+   "ENOJAR",
+   [
+    "molestar",
+    "fastidiar",
+    "irritar"
+   ],
+   "confiar",
+   1
+  ],
+  [
+   "CHISMOSO",
+   [
+    "cuentista",
+    "murmurador",
+    "cizañero"
+   ],
+   "picajoso",
+   2
+  ],
+  [
+   "DESGRACIADO",
+   [
+    "desdichado",
+    "infeliz",
+    "desafortunado"
+   ],
+   "enclenque",
+   2
+  ],
+  [
+   "MADERA",
+   [
+    "leño",
+    "palo",
+    "tabla"
+   ],
+   "tiesto",
+   2
+  ],
+  [
+   "EXCESO",
+   [
+    "sobra",
+    "demasía",
+    "exageración"
+   ],
+   "escasez",
+   1
+  ],
+  [
+   "VALIENTE",
+   [
+    "audaz",
+    "intrépido",
+    "osado"
+   ],
+   "timorato",
+   1
+  ],
+  [
+   "ENGAÑO",
+   [
+    "fraude",
+    "estafa",
+    "embuste"
+   ],
+   "franqueza",
+   1
+  ],
+  [
+   "RÁPIDO",
+   [
+    "veloz",
+    "raudo",
+    "ligero"
+   ],
+   "parsimonioso",
+   1
+  ],
+  [
+   "BELLO",
+   [
+    "hermoso",
+    "precioso",
+    "lindo"
+   ],
+   "tosco",
+   1
+  ],
+  [
+   "PEREZA",
+   [
+    "desidia",
+    "holgazanería",
+    "indolencia"
+   ],
+   "diligencia",
+   2
+  ],
+  [
+   "ALEGRÍA",
+   [
+    "júbilo",
+    "regocijo",
+    "dicha"
+   ],
+   "congoja",
+   2
+  ],
+  [
+   "ORDEN",
+   [
+    "mandato",
+    "precepto",
+    "disposición"
+   ],
+   "desconcierto",
+   2
+  ],
+  [
+   "MIEDO",
+   [
+    "temor",
+    "pavor",
+    "pánico"
+   ],
+   "denuedo",
+   3
+  ],
+  [
+   "ENFADO",
+   [
+    "cólera",
+    "ira",
+    "rabia"
+   ],
+   "sosiego",
+   1
+  ],
+  [
+   "TERCO",
+   [
+    "obstinado",
+    "testarudo",
+    "tozudo"
+   ],
+   "dócil",
+   1
+  ],
+  [
+   "CANSADO",
+   [
+    "agotado",
+    "exhausto",
+    "fatigado"
+   ],
+   "lozano",
+   2
+  ],
+  [
+   "RICO",
+   [
+    "acaudalado",
+    "pudiente",
+    "adinerado"
+   ],
+   "menesteroso",
+   2
+  ],
+  [
+   "HUMILDE",
+   [
+    "modesto",
+    "sencillo",
+    "sumiso"
+   ],
+   "altanero",
+   1
+  ],
+  [
+   "PROBAR",
+   [
+    "ensayar",
+    "experimentar",
+    "catar"
+   ],
+   "desdeñar",
+   2
+  ]
+ ]
 }

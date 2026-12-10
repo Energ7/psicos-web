@@ -1,6 +1,6 @@
 // Datos guardados en el móvil (localStorage)
 const Store = (() => {
-  const K = { ses: 'psi.sesiones', det: 'psi.det.', fail: 'psi.falladas', set: 'psi.ajustes', fav: 'psi.favoritos', last: 'psi.ultimaConfig', cla: 'psi.clases', vis: 'psi.clasesVistas' };
+  const K = { ses: 'psi.sesiones', det: 'psi.det.', fail: 'psi.falladas', set: 'psi.ajustes', fav: 'psi.favoritos', last: 'psi.ultimaConfig', cla: 'psi.clases', vis: 'psi.clasesVistas', vistas: 'psi.preguntasVistas', uso: 'psi.usoBanco' };
   const MAX_DET = 25; // sesiones con detalle completo para revisar
   const get = (k, def) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : def; } catch (e) { return def; } };
   const set = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { console.warn('Sin espacio', e); return false; } };
@@ -40,6 +40,20 @@ const Store = (() => {
     guardarFavoritos(f) { set(K.fav, f); },
     ultimaConfig(area) { return get(K.last, {})[area] || null; },
     guardarUltimaConfig(area, cfg) { const l = get(K.last, {}); l[area] = cfg; set(K.last, l); },
+    // ---- Preguntas ya vistas (para no repetir) ----
+    _vistasQ: null,
+    vistasQ() { if (!this._vistasQ) this._vistasQ = new Set(get(K.vistas, [])); return this._vistasQ; },
+    registrarVistasQ(firmas) {
+      const arr = get(K.vistas, []).concat(firmas);
+      const rec = arr.slice(-6000);
+      set(K.vistas, rec);
+      this._vistasQ = new Set(rec);
+    },
+    // Uso de preguntas del banco verbal: id -> marca de tiempo
+    _uso: null,
+    usoBanco() { if (!this._uso) this._uso = get(K.uso, {}); return this._uso; },
+    marcarUsoBanco(id) { const u = this.usoBanco(); u[id] = Date.now(); },
+    guardarUsoBanco() { if (this._uso) set(K.uso, this._uso); },
     clasesPropias() { return get(K.cla, []); },
     guardarClasesPropias(c) { set(K.cla, c); },
     vistas() { return get(K.vis, []); },
@@ -63,6 +77,7 @@ const Store = (() => {
     },
     borrarTodo() {
       Object.keys(localStorage).filter((k) => k.startsWith('psi.')).forEach((k) => localStorage.removeItem(k));
+      this._vistasQ = null; this._uso = null;
     },
 
     // ---- Estadísticas ----

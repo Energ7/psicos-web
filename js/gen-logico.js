@@ -4,7 +4,7 @@
 
   // ---------- Series numéricas ----------
   const SERIES = [
-    { d: 1, f() { const a = U.rnd(1, 30), r = U.pick([2, 3, 4, 5, 6, 7, 8, 9, 11, -3, -4]); return { t: Array.from({ length: 7 }, (_, i) => a + r * i + (r < 0 ? 60 : 0)), e: `Cada término suma ${r}.` }; } },
+    { d: 1, f() { const a = U.rnd(1, 30), r = U.pick([2, 3, 4, 5, 6, 7, 8, 9, 11, -3, -4]); return { t: Array.from({ length: 7 }, (_, i) => a + r * i + (r < 0 ? 60 : 0)), e: r > 0 ? `Cada término suma ${r}.` : `Cada término resta ${-r}.` }; } },
     { d: 1, f() { const a = U.rnd(1, 5), r = U.pick([2, 3]); return { t: Array.from({ length: 6 }, (_, i) => a * r ** i), e: `Cada término se multiplica por ${r}.` }; } },
     { d: 2, f() { const a = U.rnd(1, 20), d = U.rnd(1, 5), k = U.rnd(1, 3); const t = [a]; let dd = d; for (let i = 1; i < 7; i++) { t.push(t[i - 1] + dd); dd += k; } return { t, e: `Las diferencias aumentan de ${k} en ${k} (+${d}, +${d + k}, +${d + 2 * k}...).` }; } },
     { d: 2, f() { const a = U.rnd(2, 20), b = U.rnd(30, 60), da = U.rnd(2, 5), db = -U.rnd(2, 6); const t = []; for (let i = 0; i < 8; i++) t.push(i % 2 === 0 ? a + da * (i / 2) : b + db * ((i - 1) / 2)); return { t, e: `Son dos series intercaladas: posiciones impares suman ${da} y posiciones pares suman ${db}.` }; } },
@@ -13,6 +13,18 @@
     { d: 3, f() { const a = U.rnd(1, 6), b = U.rnd(1, 8); const t = [a, b]; for (let i = 2; i < 8; i++) t.push(t[i - 1] + t[i - 2]); return { t, e: 'Cada término es la suma de los dos anteriores.' }; } },
     { d: 3, f() { const a = U.rnd(1, 9), s = U.rnd(2, 6), m = U.pick([2, 3]); const t = [a]; for (let i = 1; i < 7; i++) t.push(i % 2 ? t[i - 1] + s : t[i - 1] * m); return { t, e: `Se alterna +${s} y ×${m}.` }; } },
     { d: 3, f() { const a = U.rnd(40, 90), t = [a]; const ops = [U.rnd(2, 7), U.rnd(2, 7), U.rnd(2, 7)]; for (let i = 1; i < 8; i++) t.push(t[i - 1] + (i % 3 === 1 ? ops[0] : i % 3 === 2 ? -ops[1] : ops[2])); return { t, e: `Ciclo de tres operaciones: +${ops[0]}, −${ops[1]}, +${ops[2]}.` }; } },
+    // --- Familias añadidas (estilo de los test de oposición) ---
+    { d: 1, f() { const a = U.rnd(2, 9), s = U.rnd(2, 4), c = U.rnd(1, 9); const t = []; for (let i = 0; i < 8; i++) t.push(i % 2 ? c : a + s * (i / 2)); return { t, e: `En las posiciones impares se suma ${s}; en las pares se repite siempre el ${c}.` }; } },
+    { d: 1, f() { const a = U.rnd(2, 9), k = U.pick([2, 3, 4]); const t = []; for (let i = 0; i < 7; i++) t.push(i % 2 ? t[i - 1] * 10 : a * (1 + i / 2)); return { t, e: `Cada número va seguido de él mismo multiplicado por 10; los primeros de cada pareja van sumando ${a}.` }; } },
+    { d: 1, f() { const a = U.rnd(3, 12), p = U.rnd(1, 3), q = U.rnd(2, 5); const t = [a]; for (let i = 1; i < 7; i++) t.push(t[i - 1] + (i % 2 ? p : q)); return { t, e: `Se suma alternativamente ${p} y ${q}.` }; } },
+    { d: 2, f() { const a = U.rnd(60, 99), d = U.rnd(8, 12); const t = [a]; for (let i = 1, dd = d; i < 6; i++, dd--) t.push(t[i - 1] - dd); return { t, e: `Se resta ${d}, luego ${d - 1}, luego ${d - 2}… (cada vez uno menos).` }; } },
+    { d: 2, f() { const a = U.rnd(2, 8), b = U.rnd(10, 16), s = U.rnd(3, 5), r = U.rnd(1, 2); const t = []; for (let i = 0; i < 8; i++) t.push(i % 2 === 0 ? a + s * (i / 2) : b - r * ((i - 1) / 2)); return { t, e: `Dos series intercaladas: una sube de ${s} en ${s} y la otra baja de ${r} en ${r}.` }; } },
+    { d: 2, f() { const a = U.rnd(2, 6), m = U.pick([2, 3]), r = U.rnd(1, 4); const t = [a]; for (let i = 1; i < 7; i++) t.push(i % 2 ? t[i - 1] * m : t[i - 1] - r); return { t, e: `Se alterna ×${m} y −${r}.` }; } },
+    { d: 2, f() { const a = U.rnd(30, 60), s = U.rnd(2, 6); const t = [a]; for (let i = 1; i < 7; i++) t.push(t[i - 1] + (i % 2 ? -2 * s * Math.ceil(i / 2) : 2 * s * Math.ceil(i / 2) + s)); return { t, e: `Dos series intercaladas: en las posiciones impares se suma ${s} y en las pares se resta ${s}.` }; } },
+    { d: 2, f() { const a = U.rnd(2, 5), m = U.pick([4, 5, 6, 7]); return { t: Array.from({ length: 5 }, (_, i) => a * m ** i), e: `Cada término se multiplica por ${m}.` }; } },
+    { d: 3, f() { const a = U.rnd(2, 5), b = U.rnd(2, 4); const t = [a, b]; for (let i = 2; i < 6; i++) t.push(t[i - 1] * t[i - 2]); if (t[5] > 100000) return SERIES[0].f(); return { t, e: 'Cada término es el producto de los dos anteriores.' }; } },
+    { d: 3, f() { const a = U.rnd(10, 40); let m = 2; const t = [a]; for (let i = 1; i < 6; i++) { t.push(i % 2 ? t[i - 1] * m : t[i - 1] - m); if (i % 2 === 0) m++; } return { t, e: 'Se alterna multiplicar y restar el mismo número, que aumenta en uno cada dos pasos (×2, −2, ×3, −3…).' }; } },
+    { d: 3, f() { const a = U.rnd(1, 9), k = U.rnd(1, 3); const t = [a]; for (let i = 1; i < 7; i++) t.push(t[i - 1] + i * i * k); return { t, e: `Las diferencias son ${k > 1 ? k + '× ' : ''}cuadrados: +${k}, +${4 * k}, +${9 * k}, +${16 * k}…` }; } },
   ];
   function serieNum(dif) {
     const pool = SERIES.filter((s) => s.d <= dif && s.d >= dif - 1);
@@ -157,11 +169,87 @@
     });
   }
 
+
+  // Opciones siempre en el orden «Bien», «Mal»
+  function bienMal(o) { const q = U.mkQ(o); if (q.opciones[0] !== 'Bien') { q.opciones.reverse(); q.correcta = 1 - q.correcta; } return q; }
+  // ---------- Cálculo aritmético ----------
+  function calculo(dif) {
+    const modo = U.pick(dif === 1 ? ['suma', 'bm', 'mental'] : ['suma', 'bm', 'mental', 'mental', 'bm']);
+    if (modo === 'suma') {
+      const k = dif + 2;
+      const ns = Array.from({ length: k }, () => U.rnd(dif === 3 ? 100 : 11, dif === 3 ? 999 : 99));
+      const r = ns.reduce((a, b) => a + b);
+      return U.mkQ({ area: 'logico', tipo: 'Cálculo aritmético', html: true, enunciado: `Calcula la suma:<div class="serie mono">${ns.join(' + ')}</div>`, correct: N(r), wrong: [r + 10, r - 10, r + 1, r - 9, r + 100].map(N), explicacion: `${ns.join(' + ')} = ${N(r)}. Truco: suma primero las decenas y luego las unidades.` });
+    }
+    if (modo === 'bm') {
+      const op = U.pick(['×', ':', '−', '+']);
+      let a, b, r;
+      if (op === '×') { a = U.rnd(dif === 1 ? 12 : 41, dif === 3 ? 999 : 99); b = U.rnd(3, dif === 3 ? 19 : 9); r = a * b; }
+      else if (op === ':') { b = U.rnd(2, 9); r = U.rnd(dif === 1 ? 11 : 21, dif === 3 ? 299 : 99); a = r * b; }
+      else if (op === '−') { a = U.rnd(200, 999); b = U.rnd(100, a - 1); r = a - b; }
+      else { a = U.rnd(200, 9999); b = U.rnd(100, 9999); r = a + b; }
+      const bien = Math.random() < 0.5;
+      const err = U.pick([1, 2, 9, 10, 20, 100]) * (Math.random() < 0.5 ? 1 : -1);
+      const mostrado = bien ? r : r + err;
+      return bienMal({ area: 'logico', tipo: 'Cálculo aritmético', html: true, nOps: 2, enunciado: `¿Está bien hecha esta operación?<div class="serie mono">${N(a)} ${op} ${N(b)} = ${N(mostrado)}</div>`, correct: bien ? 'Bien' : 'Mal', wrong: [bien ? 'Mal' : 'Bien'], explicacion: `${N(a)} ${op} ${N(b)} = ${N(r)}, así que está ${bien ? 'bien' : 'mal'}. Truco: estima el resultado y comprueba la última cifra.` });
+    }
+    const T = [
+      () => { const p = U.pick([10, 20, 25, 30, 50, 15, 5]), n = U.rnd(2, 90) * 100; return [`${p}% de ${N(n)}`, (n * p) / 100]; },
+      () => { const n = U.rnd(12, 99); return [`${n} × 11`, n * 11]; },
+      () => { const n = U.rnd(12, 99), m = U.pick([99, 101, 9]); return [`${n} × ${m}`, n * m]; },
+      () => { const n = U.rnd(2, 99) * 4; return [`${N(n)} × 0,25`, n / 4]; },
+      () => { const n = U.rnd(2, 400); return [`${N(n)} : 0,5`, n * 2]; },
+      () => { const n = U.rnd(1, 99) * 10; return [`${N(n)} × 1,5`, n * 1.5]; },
+      () => { const n = U.rnd(11, 39); return [`${n}²`, n * n]; },
+      () => { const d = U.pick([3, 4, 5, 6, 8]), n = d * U.rnd(5, 60); const m = U.rnd(2, d - 1); return [`${m}/${d} de ${N(n)}`, (n * m) / d]; },
+      () => { const n = U.rnd(1001, 9999); return [`${N(n)} − 999`, n - 999]; },
+      () => { const a = U.rnd(2, 9), b = U.rnd(11, 50); return [`${a} × ${b} + ${a} × ${100 - b}`, a * 100]; },
+      () => { const n = U.rnd(1, 99) / 10; return [`${N(n)} × 100`, Math.round(n * 1000) / 10]; },
+      () => { const n = U.rnd(2, 90) * 1000; const d = U.pick([8, 16, 25, 125]); return [`${N(n * d / 1000)} : ${d}`, n / 1000]; },
+    ];
+    let e, r; for (let g = 0; g < 20; g++) { [e, r] = U.pick(T)(); if (Number.isFinite(r)) break; }
+    return U.mkQ({ area: 'logico', tipo: 'Cálculo aritmético', html: true, enunciado: `Calcula mentalmente:<div class="serie mono">${e} = ?</div>`, correct: N(r), wrong: [r + 1, r - 1, r * 10, r / 10, r + 10, r - 10].filter((x) => x > 0).map(N), explicacion: `${e} = ${N(r)}.` });
+  }
+
+  // ---------- Problemas ----------
+  const PROB = [
+    () => { const t = U.rnd(2, 9) * 10, s = U.rnd(3, 8), p = U.rnd(2, 6) * 5; const tot = t + s * p; return [`Una mesa y ${s} sillas cuestan ${tot} €. Si la mesa cuesta ${t} €, ¿cuánto cuesta cada silla?`, `${p} €`, `(${tot} − ${t}) / ${s} = ${p} €.`, (v) => [`${p + 5} €`, `${p - 5} €`, `${Math.round(tot / (s + 1))} €`]]; },
+    () => { const h = U.rnd(16, 40), m = U.rnd(20, 35); return [`Lucía tiene ${h} años. Cuando nació, su madre tenía ${m}. ¿Cuántos años tiene ahora su madre?`, h + m, `${h} + ${m} = ${h + m}.`]; },
+    () => { const a = U.rnd(3, 15), b = U.rnd(3, 15); return [`En una granja hay ${a} gallinas y ${b} conejos. ¿Cuántas patas hay en total?`, a * 2 + b * 4, `${a} × 2 + ${b} × 4 = ${a * 2 + b * 4}.`, () => [(a + b) * 4, (a + b) * 2, a * 4 + b * 2]]; },
+    () => { const v = U.rnd(4, 12) * 10, h = U.rnd(2, 9); return [`Un camión recorre ${v * h} km en ${h} horas. ¿A qué velocidad media ha ido?`, `${v} km/h`, `${v * h} / ${h} = ${v} km/h.`, () => [`${v + 10} km/h`, `${v - 10} km/h`, `${v + 5} km/h`]]; },
+    () => { const q = U.pick([20, 25, 40, 50]), m = U.rnd(4, 30); return [`Un grifo echa ${q} litros por minuto. ¿Cuántos minutos tarda en llenar un depósito de ${q * m} litros?`, m, `${q * m} / ${q} = ${m} minutos.`]; },
+    () => { const c = U.pick([40, 50, 60, 80]), b = U.pick([8, 12, 16, 20]), s = b / 4; return [`Un autobús de ${c} plazas va lleno. En una parada bajan ${b} personas y suben la cuarta parte de las que bajaron. ¿Cuántos viajeros hay ahora?`, c - b + s, `${c} − ${b} + ${s} = ${c - b + s}.`]; },
+    () => { const d = U.rnd(2, 6), m = U.rnd(2, 6); return [`¿Cuántas unidades son ${d} docenas y ${m} medias docenas?`, d * 12 + m * 6, `${d} × 12 + ${m} × 6 = ${d * 12 + m * 6}.`]; },
+    () => { const n = U.rnd(20, 99) * 10, s = U.rnd(10, 40) * 5, e = U.rnd(5, 30) * 5; return [`Tienes ${n} € en la cuenta. Sacas ${s} € y después ingresas ${e} €. ¿Cuánto hay ahora?`, `${n - s + e} €`, `${n} − ${s} + ${e} = ${n - s + e} €.`, () => [`${n - s - e} €`, `${n + s - e} €`, `${n - s + e + 10} €`]]; },
+    () => { const p = U.rnd(2, 6), n = U.rnd(3, 9), n2 = U.rnd(10, 20); return [`Con ${p * n} € compras ${n} libretas. ¿Cuántas libretas iguales compras con ${p * n2} €?`, n2, `Cada una cuesta ${p} €; ${p * n2} / ${p} = ${n2}.`]; },
+    () => { const lleno = U.rnd(20, 90), vacio = U.rnd(2, 15); return [`Una caja llena pesa ${lleno} kg y vacía ${vacio} kg. ¿Cuánto pesa el contenido?`, `${lleno - vacio} kg`, `${lleno} − ${vacio} = ${lleno - vacio} kg.`, () => [`${lleno + vacio} kg`, `${lleno - vacio + 1} kg`, `${lleno - vacio - 2} kg`]]; },
+    () => { const m = U.rnd(2, 8), s = U.rnd(1, 4); return [`¿Cuántos días son ${m} meses de 30 días y ${s} semanas?`, m * 30 + s * 7, `${m} × 30 + ${s} × 7 = ${m * 30 + s * 7}.`]; },
+    () => { const t = U.rnd(40, 80), b = U.rnd(20, t - 5); return [`En un examen de ${t} preguntas aciertas ${b} y no dejas ninguna en blanco. ¿Cuántas fallas?`, t - b, `${t} − ${b} = ${t - b}.`]; },
+    () => { const ns = Array.from({ length: 4 }, () => U.rnd(4, 10)); const s = ns.reduce((a, b) => a + b); if (s % 4) return null; return [`Las notas de un alumno son ${ns.join(', ')}. ¿Cuál es su nota media?`, s / 4, `(${ns.join(' + ')}) / 4 = ${s / 4}.`]; },
+    () => { const c = U.rnd(3, 12); return [`Un niño tiene ${c} cromos, gana el doble de los que tiene y después pierde la mitad de todos. ¿Con cuántos se queda?`, (c * 3) / 2, `${c} + ${2 * c} = ${3 * c}; la mitad es ${(3 * c) / 2}.`, () => [c, 2 * c, 3 * c]]; },
+    () => { const n = U.rnd(2, 9) * 1000, f = U.pick([4, 5, 8, 10]); return [`Una empresa reparte ${N(n * f)} € de beneficios. ¿Cuánto recibe un socio que tiene la ${{ 4: 'cuarta', 5: 'quinta', 8: 'octava', 10: 'décima' }[f]} parte?`, `${N(n)} €`, `${N(n * f)} / ${f} = ${N(n)} €.`, () => [`${N(n * 2)} €`, `${N(n / 2)} €`, `${N(n + 1000)} €`]]; },
+    () => { const p = U.rnd(36, 60) * 100; return [`Una persona hace ${N(p * 60)} pulsaciones en una hora. ¿Cuántas hace por minuto?`, N(p), `${N(p * 60)} / 60 = ${N(p)}.`, () => [N(p * 10), N(p / 10), N(p + 60)]]; },
+    () => { const k = U.rnd(12, 30), d = U.pick([5, 8, 10, 15]); return [`Un ciclista va a ${k} km/h. ¿Cuánto tarda en recorrer ${k * d} km?`, `${d} horas`, `${k * d} / ${k} = ${d} horas.`, () => [`${d + 1} horas`, `${d - 1} horas`, `${d * 2} horas`]]; },
+    () => { const e = U.rnd(20, 45), f = U.rnd(46, 70); return [`¿Cuántos años le faltan a una persona de ${e} años para cumplir ${f}?`, f - e, `${f} − ${e} = ${f - e}.`]; },
+  ];
+  function problemas(dif) {
+    let r = null; for (let g = 0; g < 30 && !r; g++) r = U.pick(PROB)();
+    const [en, ans, ex, wf] = r;
+    const num = typeof ans === 'number';
+    const base = num ? ans : parseFloat(String(ans).replace(/\./g, '').replace(',', '.'));
+    const ud = num ? '' : String(ans).replace(/^[\d.,]+/, '');
+    const extra = U.near(base, { min: 0, spread: Math.max(2, Math.round(base * 0.12)) }).map((v) => N(v) + ud);
+    const wrong = (wf ? wf().map(String) : []).concat(extra);
+    return U.mkQ({ area: 'logico', tipo: 'Problemas', enunciado: en, correct: num ? N(ans) : ans, wrong, explicacion: ex });
+  }
+
   GEN.logico = {
     tipos: {
       serienum: { nombre: 'Series numéricas', fn: serieNum },
       serielet: { nombre: 'Series de letras', fn: serieLetras },
       porcentajes: { nombre: 'Porcentajes y proporciones', fn: porcentajes },
+      calculo: { nombre: 'Cálculo aritmético', fn: calculo },
+      problemas: { nombre: 'Problemas', fn: problemas },
       silogismos: { nombre: 'Silogismos', fn: silogismo },
       ordenacion: { nombre: 'Ordenaciones', fn: ordenacion },
       calendario: { nombre: 'Calendario', fn: calendario },

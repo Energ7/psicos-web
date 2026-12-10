@@ -15,12 +15,12 @@ const U = {
     return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   },
   // Construye una pregunta con opciones barajadas. correct = valor correcto, wrong = distractores
-  mkQ({ area, tipo, enunciado, correct, wrong, explicacion, html = false, opcionesHtml = false, keepOrder = false }) {
+  mkQ({ area, tipo, enunciado, correct, wrong, explicacion, html = false, opcionesHtml = false, keepOrder = false, nOps = 4, memo = null }) {
     const uniq = [];
     for (const w of wrong) {
       if (String(w) !== String(correct) && !uniq.some((u) => String(u) === String(w))) uniq.push(w);
     }
-    let ops = [correct, ...uniq.slice(0, 3)];
+    let ops = [correct, ...uniq.slice(0, nOps - 1)];
     if (!keepOrder) ops = U.shuffle(ops);
     else ops.sort((a, b) => (typeof a === 'number' && typeof b === 'number' ? a - b : 0));
     return {
@@ -29,6 +29,7 @@ const U = {
       opcionesHtml,
       correcta: ops.findIndex((o) => String(o) === String(correct)),
       explicacion,
+      ...(memo ? { memo } : {}),
     };
   },
   // Distractores numéricos cercanos
@@ -45,6 +46,13 @@ const U = {
     let k = 1;
     while (set.size < 3) { if (n + k !== n) set.add(n + k); k++; }
     return [...set];
+  },
+  // Huella corta de una pregunta para no repetirla
+  firma(q) {
+    const t = q.area + '|' + q.tipo + '|' + String(q.enunciado).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').slice(0, 400) + '|' + q.opciones[q.correcta] + '|' + (q.memo ? q.memo.slice(0, 200) : '');
+    let h = 2166136261;
+    for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return (h >>> 0).toString(36);
   },
   fmtNum(n) {
     return Number.isInteger(n) ? n.toLocaleString('es-ES') : n.toLocaleString('es-ES', { maximumFractionDigits: 2 });
