@@ -66,3 +66,37 @@ const CONSEJOS = {
     },
   },
 };
+
+// Consejos de los tipos añadidos en diciembre de 2026
+Object.assign(CONSEJOS.atencion.tipos, {
+  duplicado: ['Fíjate primero en el inicio de cada código y agrupa los que empiezan igual.', 'Cuando encuentres dos parecidos, compáralos carácter a carácter hasta el final: suele haber uno que solo cambia en la última letra.'],
+  letras: ['Busca una letra cada vez, de principio a fin, y anota la cuenta.', 'No olvides las mayúsculas y las letras con tilde (á, é…).', 'Suma al final las cuentas parciales.'],
+  copia: ['Compara por columnas: primero nombres, luego números.', 'Busca letras cambiadas de orden, números distintos y espacios que faltan.', 'Marca cada fila revisada para no contarla dos veces.'],
+  posicion: ['Ordena mentalmente solo los números mayores (o menores) que el que te piden: su cantidad + 1 es la posición.', 'Así no necesitas ordenar toda la lista.'],
+  reves: ['Lee la serie desde el final de dos en dos caracteres.', 'Compara las opciones solo en los bloques donde difieren.'],
+  palabras: ['Recorre la lista una sola vez fijándote solo en la letra inicial o final que piden.', 'Cuenta con los dedos o marcando mentalmente cada acierto.'],
+});
+Object.assign(CONSEJOS.verbal.tipos, {
+  refranes: ['Lee refranes en voz alta: el ritmo y la rima ayudan a recordar el final.', 'Descarta finales que pertenecen claramente a otro refrán.'],
+  homofonos: ['Repasa pares típicos: vaca/baca, grabar/gravar, hecho/echo, haya/halla/aya, tubo/tuvo, vello/bello.', 'Piensa en el significado de la frase y en una palabra de la misma familia (gravar → gravamen).'],
+  gentilicios: ['Repasa los gentilicios de las capitales de provincia, sobre todo los que no se parecen al nombre: onubense, gaditano, jiennense, abulense, ilerdense, gerundense.', 'Haz una lista con los que fallas y repásala unos minutos al día.'],
+  definiciones: ['Busca en la definición la palabra clave (periodo, persona, conjunto…).', 'Desconfía de opciones muy parecidas: bienio/trienio, plantilla/plantel.'],
+  anagramas: ['Busca sílabas habituales (CION, MEN, TRA, CON) y la terminación de la palabra.', 'Comprueba letra a letra la opción elegida: algunas cambian solo una letra.'],
+  completar: ['Fíjate en los conectores: «aunque», «porque», «como», «sin embargo» indican la relación entre las ideas.', 'Lee la frase completa con la palabra elegida para ver si tiene sentido.'],
+});
+Object.assign(CONSEJOS.logico.tipos, {
+  horas: ['Pasa a minutos o cuenta hasta la hora en punto: de 10:55 a 11:00 son 5 min y de ahí sumas horas.', 'Si cruzas la medianoche, recuerda sumar o restar 24 h.'],
+  dinero: ['Redondea primero para estimar y descartar opciones.', 'Para el IVA del 21%, multiplica por 1,21 (o suma el 20% y el 1%).'],
+  ecuaciones: ['Lo que suma pasa restando y lo que multiplica pasa dividiendo.', 'Comprueba sustituyendo la solución en la ecuación.'],
+  fracciones: ['Para comparar, pasa a decimal aproximado o compara con 1/2.', 'Para simplificar, divide por el mayor número que divida a los dos.'],
+  alfanum: ['Separa la serie en dos: una de letras y otra de números, y resuelve cada una.', 'Escribe el abecedario con Ñ si dudas de la posición de una letra.'],
+  operadores: ['Recuerda que se multiplica antes de sumar o restar.', 'Prueba primero la opción con multiplicación si el resultado es grande.'],
+  matriznum: ['Prueba con las dos primeras filas: suma, resta, producto…', 'La regla tiene que funcionar en todas las filas, no solo en una.'],
+  unidades: ['Para pasar a una unidad más pequeña se multiplica; a una más grande, se divide.', '1 h = 60 min, 1 km = 1000 m, 1 l = 100 cl, 1 kg = 1000 g, 1 m = 100 cm.'],
+  edades: ['La diferencia de edad entre dos personas no cambia nunca.', 'Calcula primero la edad actual y luego suma o resta los años.'],
+});
+Object.assign(CONSEJOS.abstracto.tipos, {
+  giros: ['Fíjate en un detalle asimétrico (la pata más larga, el punto) y comprueba hacia dónde queda tras girar.', 'Una figura girada nunca coincide con su imagen en el espejo (salvo que sea simétrica).'],
+  recorridos: ['Sigue cada elemento por separado: primero la casilla negra, luego el punto.', 'Cuenta cuántas posiciones avanza y en qué sentido (horario o antihorario).'],
+  analogiasfig: ['Mira qué cambia de la primera a la segunda figura: giro, espejo, relleno o puntos.', 'Aplica exactamente el mismo cambio a la tercera, y nada más.'],
+});

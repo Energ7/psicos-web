@@ -9,6 +9,7 @@
   const S = { screen: 'inicio', cfg: null, test: null, res: null, statsVista: 'semana', statsOff: 0, timer: null };
   const AREA_KEYS = Object.keys(AREAS);
   const DIF_TXT = ['', 'Fácil', 'Media', 'Difícil'];
+  const APP_VER = '14-12-2026';
 
   // ---------- Tema ----------
   function aplicarTema() {
@@ -603,7 +604,7 @@
       </div>
       <h2>Datos</h2>
       <div class="card"><p class="muted">${Store.sesiones().length} sesiones guardadas · ${Store.falladas().length} preguntas para repasar</p><button class="btn danger block" data-act="borrartodo">Borrar todos los datos</button></div>
-      <p class="muted" style="text-align:center;margin-top:20px">Psicos · entrenamiento psicotécnico</p>`;
+      <p class="muted" style="text-align:center;margin-top:20px">Psicos · entrenamiento psicotécnico · versión ${APP_VER}</p>`;
   }
   function diasChips(a) { return U.DIAS.map((d, i) => `<button class="chip ${a.dias[i] ? 'on' : ''}" data-act="dia" data-i="${i}">${d.slice(0, 3)}</button>`).join(''); }
   function descargar(nombre, contenido, tipo) {
@@ -721,8 +722,8 @@
       if (area === 'repaso' && !Store.falladas().length) { toast('No tienes preguntas falladas'); return; }
       S.cfg = { ...cfgDefecto(area), ...(Store.ultimaConfig(area) || {}) };
       if (area === 'repaso') S.cfg.n = Math.min(S.cfg.n || 20, Store.falladas().length);
-      if (AREAS[area]) S.cfg.tipos = S.cfg.tiposVer === 2 ? (S.cfg.tipos || []).filter((t) => GEN[area].tipos[t]) : Object.keys(GEN[area].tipos);
-      S.cfg.tiposVer = 2; if (AREAS[area] && !S.cfg.tipos.length) S.cfg.tipos = Object.keys(GEN[area].tipos);
+      if (AREAS[area]) S.cfg.tipos = S.cfg.tiposVer === 3 ? (S.cfg.tipos || []).filter((t) => GEN[area].tipos[t]) : Object.keys(GEN[area].tipos);
+      S.cfg.tiposVer = 3; if (AREAS[area] && !S.cfg.tipos.length) S.cfg.tipos = Object.keys(GEN[area].tipos);
       ir('config');
     },
     cfgset: (d) => { const v = isNaN(Number(d.v)) ? d.v : Number(d.v); S.cfg[d.k] = v; render(); },
@@ -803,7 +804,15 @@
 
   // ---------- Arranque ----------
   if (!isNative && 'serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-    navigator.serviceWorker.register('sw.js').catch((e) => console.warn('SW', e));
+    const habiaSW = !!navigator.serviceWorker.controller;
+    let recargado = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      // Hay una versión nueva: recarga una vez (si no se está haciendo un test)
+      if (!habiaSW || recargado) return;
+      if (S.screen === 'test') { toast('Hay una versión nueva: se aplicará al terminar el test'); return; }
+      recargado = true; location.reload();
+    });
+    navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then((r) => r.update()).catch((e) => console.warn('SW', e));
   }
   (async () => {
     aplicarTema();

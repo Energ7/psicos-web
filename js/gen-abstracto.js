@@ -182,6 +182,7 @@
   }
 
   GEN.abstracto = {
+    svg: { figSvg, cellSvg, key },
     tipos: {
       series: { nombre: 'Series de figuras', fn: serieFiguras },
       matrices: { nombre: 'Matrices 3x3', fn: matriz },
